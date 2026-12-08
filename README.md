@@ -9,8 +9,15 @@
 충동구매를 막아주는 72시간 보류 습관 앱
 
 [![Google Play](https://img.shields.io/badge/Google_Play-지름막-7C3AED?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.pause72.jireummak&hl=ko)
-[![Release](https://img.shields.io/github/v/release/pause72/jireummak?style=for-the-badge&color=7C3AED)](https://github.com/pause72/jireummak/releases)
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+
+<!--
+  동적 릴리즈 배지는 레포가 public이고 GitHub Releases에 릴리즈가 1개 이상 있을 때만 표시됩니다.
+  릴리즈를 만든 뒤 아래 줄을 위 배지 목록에 추가하세요.
+  [![Release](https://img.shields.io/github/v/release/pause72/jireummak?style=for-the-badge&color=7C3AED)](https://github.com/pause72/jireummak/releases)
+-->
 
 </div>
 
@@ -22,6 +29,14 @@
 **72시간 후에도 여전히 필요하다면**, 그건 진짜 필요한 거예요.
 
 > 지름막은 소비를 **막는** 앱이 아닙니다. 한 번 더 **생각하게** 해주는 앱입니다.
+
+<!--
+## 📸 Screenshots
+
+| 홈 | 등록 | 알림 |
+|---|---|---|
+| <img src="docs/images/home.png" width="220" /> | <img src="docs/images/add.png" width="220" /> | <img src="docs/images/noti.png" width="220" /> |
+-->
 
 ---
 
@@ -42,10 +57,10 @@
 
 Feature-first Clean Architecture — 각 feature는 3개의 레이어로 분리됩니다.
 
-```
-Presentation  →  Domain  ←  Data
-(Riverpod)       (Models     (Firebase /
-                  Repos)      Functions)
+```mermaid
+flowchart LR
+    P["Presentation<br/>(Riverpod)"] --> D["Domain<br/>(Models · Repository interfaces)"]
+    DA["Data<br/>(Firebase / Functions)"] --> D
 ```
 
 - **domain** — 순수 Dart. 외부 의존성 없음. 비즈니스 로직의 계약서.
@@ -94,6 +109,11 @@ jireummak/
 
 ## 🚀 Getting Started
 
+### 0. 사전 준비
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.x
+- [Firebase CLI](https://firebase.google.com/docs/cli) 및 본인의 Firebase 프로젝트 (Auth, Firestore 활성화)
+
 ### 1. 패키지 설치
 
 ```bash
@@ -124,6 +144,12 @@ dart run build_runner watch --delete-conflicting-outputs
 
 ```bash
 flutter run
+```
+
+### 5. 릴리즈 빌드 (Android)
+
+```bash
+flutter build appbundle --release
 ```
 
 ---
