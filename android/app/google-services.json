@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "884745183528-mmvdc4be7s4abs7frne19nie3t8g0tlk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pause72.jireummak",
+            "certificate_hash": "0521d913fcedce510faa32898bd8b6bf294ab407"
+          }
+        },
+        {
           "client_id": "884745183528-vh360sm0e80j9khhh28nsasln9ccadvl.apps.googleusercontent.com",
           "client_type": 3
         }
