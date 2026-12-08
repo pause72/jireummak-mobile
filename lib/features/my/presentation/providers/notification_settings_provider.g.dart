@@ -6,22 +6,58 @@ part of 'notification_settings_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$notificationSettingsNotifierHash() =>
-    r'837d0417ae3fcabb27bec51c3bbc687fec777050';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [NotificationSettingsNotifier].
 @ProviderFor(NotificationSettingsNotifier)
-final notificationSettingsNotifierProvider =
-    AutoDisposeNotifierProvider<NotificationSettingsNotifier, bool>.internal(
-      NotificationSettingsNotifier.new,
-      name: r'notificationSettingsNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$notificationSettingsNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final notificationSettingsProvider = NotificationSettingsNotifierProvider._();
 
-typedef _$NotificationSettingsNotifier = AutoDisposeNotifier<bool>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class NotificationSettingsNotifierProvider
+    extends $NotifierProvider<NotificationSettingsNotifier, bool> {
+  NotificationSettingsNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'notificationSettingsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$notificationSettingsNotifierHash();
+
+  @$internal
+  @override
+  NotificationSettingsNotifier create() => NotificationSettingsNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$notificationSettingsNotifierHash() =>
+    r'ae5fd67a0c8e1443ff587c36961284bcf2efdc76';
+
+abstract class _$NotificationSettingsNotifier extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

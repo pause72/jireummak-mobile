@@ -41,7 +41,7 @@ class WishItemNotifier extends _$WishItemNotifier {
     );
     try {
       await ref.read(wishItemRepositoryProvider).addItem(item);
-      final notifEnabled = ref.read(notificationSettingsNotifierProvider);
+      final notifEnabled = ref.read(notificationSettingsProvider);
       if (notifEnabled) {
         await NotificationService().scheduleWishNotifications(item);
       }
@@ -50,16 +50,23 @@ class WishItemNotifier extends _$WishItemNotifier {
     }
   }
 
-  Future<void> updateItem(String id, {required String name, double? price, String? reason}) async {
+  Future<void> updateItem(
+    String id, {
+    required String name,
+    double? price,
+    String? reason,
+  }) async {
     try {
-      await ref.read(wishItemRepositoryProvider).updateItem(id, name: name, price: price, reason: reason);
+      await ref
+          .read(wishItemRepositoryProvider)
+          .updateItem(id, name: name, price: price, reason: reason);
     } catch (e, st) {
       state = AsyncValue.error(e, st);
     }
   }
 
   Future<void> deleteItem(String id) async {
-    final previous = state.valueOrNull ?? [];
+    final previous = state.value ?? [];
     state = AsyncValue.data(previous.where((item) => item.id != id).toList());
     try {
       await ref.read(wishItemRepositoryProvider).deleteItem(id);
@@ -69,24 +76,47 @@ class WishItemNotifier extends _$WishItemNotifier {
     }
   }
 
-  Future<void> updateReasons(String id, {required List<String> buyReasons, required List<String> resistReasons}) async {
-    final previous = state.valueOrNull ?? [];
+  Future<void> updateReasons(
+    String id, {
+    required List<String> buyReasons,
+    required List<String> resistReasons,
+  }) async {
+    final previous = state.value ?? [];
     state = AsyncValue.data(
-      previous.map((item) => item.id == id ? item.copyWith(buyReasons: buyReasons, resistReasons: resistReasons) : item).toList(),
+      previous
+          .map(
+            (item) => item.id == id
+                ? item.copyWith(
+                    buyReasons: buyReasons,
+                    resistReasons: resistReasons,
+                  )
+                : item,
+          )
+          .toList(),
     );
     try {
-      await ref.read(wishItemRepositoryProvider).updateReasons(id, buyReasons: buyReasons, resistReasons: resistReasons);
+      await ref
+          .read(wishItemRepositoryProvider)
+          .updateReasons(
+            id,
+            buyReasons: buyReasons,
+            resistReasons: resistReasons,
+          );
     } catch (e, st) {
       state = AsyncValue.error(e, st);
     }
   }
 
   Future<void> updateStatus(String id, WishItemStatus status) async {
-    final previous = state.valueOrNull ?? [];
+    final previous = state.value ?? [];
     final now = DateTime.now();
     state = AsyncValue.data(
       previous
-          .map((item) => item.id == id ? item.copyWith(status: status, decidedAt: now) : item)
+          .map(
+            (item) => item.id == id
+                ? item.copyWith(status: status, decidedAt: now)
+                : item,
+          )
           .toList(),
     );
     try {
@@ -105,9 +135,10 @@ class WishItemNotifier extends _$WishItemNotifier {
 
 @riverpod
 List<WishItem> waitingItems(Ref ref) {
-  final items = ref
-          .watch(wishItemNotifierProvider)
-          .valueOrNull
+  final items =
+      ref
+          .watch(wishItemProvider)
+          .value
           ?.where((i) => i.status == WishItemStatus.waiting)
           .toList() ??
       [];
@@ -124,7 +155,7 @@ List<WishItem> waitingItems(Ref ref) {
 
 @riverpod
 List<WishItem> allItems(Ref ref) {
-  return ref.watch(wishItemNotifierProvider).valueOrNull ?? [];
+  return ref.watch(wishItemProvider).value ?? [];
 }
 
 @riverpod
@@ -134,8 +165,5 @@ WishStats wishStats(Ref ref) {
 
 @riverpod
 Stream<DateTime> clockTick(Ref ref) {
-  return Stream.periodic(
-    const Duration(seconds: 30),
-    (_) => DateTime.now(),
-  );
+  return Stream.periodic(const Duration(seconds: 30), (_) => DateTime.now());
 }

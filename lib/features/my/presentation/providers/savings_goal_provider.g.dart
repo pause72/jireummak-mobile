@@ -6,25 +6,58 @@ part of 'savings_goal_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$savingsGoalNotifierHash() =>
-    r'68295ee52b102d3030296be7043d0cb35e1028ec';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [SavingsGoalNotifier].
 @ProviderFor(SavingsGoalNotifier)
-final savingsGoalNotifierProvider =
-    AutoDisposeNotifierProvider<
-      SavingsGoalNotifier,
-      List<SavingsGoal>
-    >.internal(
-      SavingsGoalNotifier.new,
-      name: r'savingsGoalNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$savingsGoalNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final savingsGoalProvider = SavingsGoalNotifierProvider._();
 
-typedef _$SavingsGoalNotifier = AutoDisposeNotifier<List<SavingsGoal>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class SavingsGoalNotifierProvider
+    extends $NotifierProvider<SavingsGoalNotifier, List<SavingsGoal>> {
+  SavingsGoalNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'savingsGoalProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$savingsGoalNotifierHash();
+
+  @$internal
+  @override
+  SavingsGoalNotifier create() => SavingsGoalNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<SavingsGoal> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<SavingsGoal>>(value),
+    );
+  }
+}
+
+String _$savingsGoalNotifierHash() =>
+    r'024a80f649ba01d573c5f06ce13e55c3827556d2';
+
+abstract class _$SavingsGoalNotifier extends $Notifier<List<SavingsGoal>> {
+  List<SavingsGoal> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<List<SavingsGoal>, List<SavingsGoal>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<SavingsGoal>, List<SavingsGoal>>,
+              List<SavingsGoal>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

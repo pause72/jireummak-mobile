@@ -39,7 +39,6 @@ String _shortAmount(int amount) {
   return '$buf원';
 }
 
-
 class MyPage extends ConsumerWidget {
   const MyPage({super.key});
 
@@ -47,9 +46,9 @@ class MyPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final stats = ref.watch(wishStatsProvider);
     final authAsync = ref.watch(authStateProvider);
-    final user = authAsync.valueOrNull;
+    final user = authAsync.value;
     final isLoggedIn = user != null;
-    final nicknameState = ref.watch(nicknameNotifierProvider);
+    final nicknameState = ref.watch(nicknameProvider);
     final colors = context.colors;
 
     return Scaffold(
@@ -65,7 +64,8 @@ class MyPage extends ConsumerWidget {
                 user: user,
                 nicknameState: nicknameState,
                 stats: stats,
-                onEditNickname: () => _showNicknameEditDialog(context, ref, nicknameState),
+                onEditNickname: () =>
+                    _showNicknameEditDialog(context, ref, nicknameState),
                 onLoginTap: () => context.go('/login'),
               ),
               const SizedBox(height: 16),
@@ -80,7 +80,9 @@ class MyPage extends ConsumerWidget {
                     icon: Icons.menu_book_rounded,
                     label: AppStrings.myLearning,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const _LearnDetailPage()),
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _LearnDetailPage(),
+                      ),
                     ),
                   ),
                 ],
@@ -108,14 +110,18 @@ class MyPage extends ConsumerWidget {
                     icon: Icons.description_outlined,
                     label: AppStrings.myTerms,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const _TermsPage()),
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _TermsPage(),
+                      ),
                     ),
                   ),
                   _SettingsItem(
                     icon: Icons.privacy_tip_outlined,
                     label: AppStrings.myPrivacy,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const _PrivacyPage()),
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _PrivacyPage(),
+                      ),
                     ),
                   ),
                 ],
@@ -143,10 +149,7 @@ class MyPage extends ConsumerWidget {
               Center(
                 child: Text(
                   AppStrings.appFooter,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: colors.textTertiary,
-                  ),
+                  style: TextStyle(fontSize: 11, color: colors.textTertiary),
                 ),
               ),
               const SizedBox(height: 16),
@@ -157,7 +160,11 @@ class MyPage extends ConsumerWidget {
     );
   }
 
-  void _showNicknameEditDialog(BuildContext context, WidgetRef ref, NicknameState nicknameState) {
+  void _showNicknameEditDialog(
+    BuildContext context,
+    WidgetRef ref,
+    NicknameState nicknameState,
+  ) {
     showDialog<void>(
       context: context,
       builder: (ctx) => const _NicknameEditDialog(),
@@ -171,19 +178,31 @@ class MyPage extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: colors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(AppStrings.myLogout, style: TextStyle(color: colors.textPrimary, fontSize: 16)),
-        content: Text(AppStrings.myLogoutConfirmBody, style: TextStyle(color: colors.textSecondary, fontSize: 14)),
+        title: Text(
+          AppStrings.myLogout,
+          style: TextStyle(color: colors.textPrimary, fontSize: 16),
+        ),
+        content: Text(
+          AppStrings.myLogoutConfirmBody,
+          style: TextStyle(color: colors.textSecondary, fontSize: 14),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              AppStrings.cancel,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () async {
               Navigator.of(ctx).pop();
-              await ref.read(authNotifierProvider.notifier).signOut();
+              await ref.read(authProvider.notifier).signOut();
             },
-            child: const Text(AppStrings.myLogout, style: TextStyle(color: AppColors.red)),
+            child: const Text(
+              AppStrings.myLogout,
+              style: TextStyle(color: AppColors.red),
+            ),
           ),
         ],
       ),
@@ -199,7 +218,7 @@ class _GoalAndStatsCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final goals = ref.watch(savingsGoalNotifierProvider);
+    final goals = ref.watch(savingsGoalProvider);
     final savedAmount = stats.savedAmount.toInt();
     final colors = context.colors;
     final hasGoal = goals.isNotEmpty;
@@ -230,14 +249,22 @@ class _GoalAndStatsCard extends ConsumerWidget {
             children: [
               Text(
                 AppStrings.mySavingsGoalSection,
-                style: const TextStyle(fontSize: 11, color: AppColors.accent, fontWeight: FontWeight.w600, letterSpacing: 0.5),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.accent,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.5,
+                ),
               ),
               GestureDetector(
                 onTap: hasGoal
                     ? () => _showUpdateDialog(context, ref, goal!)
                     : () => _showAddDialog(context, ref),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.accent.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
@@ -245,9 +272,22 @@ class _GoalAndStatsCard extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(hasGoal ? Icons.edit_rounded : Icons.add_rounded, size: 11, color: AppColors.accent),
+                      Icon(
+                        hasGoal ? Icons.edit_rounded : Icons.add_rounded,
+                        size: 11,
+                        color: AppColors.accent,
+                      ),
                       const SizedBox(width: 3),
-                      Text(hasGoal ? AppStrings.goalEditShortLabel : AppStrings.goalAddShortLabel, style: const TextStyle(fontSize: 11, color: AppColors.accent, fontWeight: FontWeight.w500)),
+                      Text(
+                        hasGoal
+                            ? AppStrings.goalEditShortLabel
+                            : AppStrings.goalAddShortLabel,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -260,7 +300,10 @@ class _GoalAndStatsCard extends ConsumerWidget {
           if (!hasGoal)
             GestureDetector(
               onTap: () => _showAddDialog(context, ref),
-              child: Text(AppStrings.goalEmptyAdd, style: TextStyle(fontSize: 13, color: colors.textTertiary)),
+              child: Text(
+                AppStrings.goalEmptyAdd,
+                style: TextStyle(fontSize: 13, color: colors.textTertiary),
+              ),
             )
           else ...[
             // 목표명
@@ -269,14 +312,35 @@ class _GoalAndStatsCard extends ConsumerWidget {
                 Text(goal!.emoji, style: const TextStyle(fontSize: 18)),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(goal.title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colors.textPrimary), overflow: TextOverflow.ellipsis),
+                  child: Text(
+                    goal.title,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: colors.textPrimary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 if (isReached)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(color: AppColors.green.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
-                    child: const Text(AppStrings.mySavingsGoalReached, style: TextStyle(fontSize: 10, color: AppColors.green, fontWeight: FontWeight.w700)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.green.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      AppStrings.mySavingsGoalReached,
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: AppColors.green,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -297,7 +361,9 @@ class _GoalAndStatsCard extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w800,
-                              color: savedAmount > 0 ? AppColors.green : colors.textPrimary,
+                              color: savedAmount > 0
+                                  ? AppColors.green
+                                  : colors.textPrimary,
                             ),
                           ),
                           TextSpan(
@@ -316,7 +382,10 @@ class _GoalAndStatsCard extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(
                       '목표 ${_shortAmount(goal.targetAmount)}',
-                      style: TextStyle(fontSize: 11, color: colors.textTertiary),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.textTertiary,
+                      ),
                     ),
                   ],
                 ),
@@ -329,8 +398,12 @@ class _GoalAndStatsCard extends ConsumerWidget {
                       CircularProgressIndicator(
                         value: progress,
                         strokeWidth: 5,
-                        backgroundColor: AppColors.accent.withValues(alpha: 0.15),
-                        valueColor: AlwaysStoppedAnimation(isReached ? AppColors.green : AppColors.accent),
+                        backgroundColor: AppColors.accent.withValues(
+                          alpha: 0.15,
+                        ),
+                        valueColor: AlwaysStoppedAnimation(
+                          isReached ? AppColors.green : AppColors.accent,
+                        ),
                       ),
                       Text(
                         '${(progress * 100).toStringAsFixed(0)}%',
@@ -398,7 +471,10 @@ class _GoalAndStatsCard extends ConsumerWidget {
                 children: [
                   TextSpan(
                     text: '💪 ${stats.cancelledCount}번 참고',
-                    style: const TextStyle(color: AppColors.green, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      color: AppColors.green,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   TextSpan(
                     text: '  ·  ',
@@ -406,7 +482,10 @@ class _GoalAndStatsCard extends ConsumerWidget {
                   ),
                   TextSpan(
                     text: '😅 ${stats.purchasedCount}번 사고',
-                    style: TextStyle(color: AppColors.yellow, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      color: AppColors.yellow,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   TextSpan(
                     text: '  ·  ',
@@ -414,28 +493,43 @@ class _GoalAndStatsCard extends ConsumerWidget {
                   ),
                   TextSpan(
                     text: '📦 ${stats.totalCount}번 도전 중',
-                    style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      color: AppColors.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
             ),
           ),
-
         ],
       ),
     );
   }
 
   void _showAddDialog(BuildContext context, WidgetRef ref) {
-    showDialog<void>(context: context, builder: (_) => _AddGoalDialog(onAdd: (goal) => ref.read(savingsGoalNotifierProvider.notifier).add(goal)));
+    showDialog<void>(
+      context: context,
+      builder: (_) => _AddGoalDialog(
+        onAdd: (goal) => ref.read(savingsGoalProvider.notifier).add(goal),
+      ),
+    );
   }
 
-  void _showUpdateDialog(BuildContext context, WidgetRef ref, SavingsGoal goal) {
-    showDialog<void>(context: context, builder: (_) => _UpdateGoalDialog(
-      goal: goal,
-      onUpdate: (updated) => ref.read(savingsGoalNotifierProvider.notifier).update(updated),
-      onDelete: () => ref.read(savingsGoalNotifierProvider.notifier).delete(goal.id),
-    ));
+  void _showUpdateDialog(
+    BuildContext context,
+    WidgetRef ref,
+    SavingsGoal goal,
+  ) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => _UpdateGoalDialog(
+        goal: goal,
+        onUpdate: (updated) =>
+            ref.read(savingsGoalProvider.notifier).update(updated),
+        onDelete: () => ref.read(savingsGoalProvider.notifier).delete(goal.id),
+      ),
+    );
   }
 }
 
@@ -479,16 +573,33 @@ class _ProfileCard extends StatelessWidget {
                   color: colors.surfaceHighlight,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.person_outline, color: colors.inactive, size: 28),
+                child: Icon(
+                  Icons.person_outline,
+                  color: colors.inactive,
+                  size: 28,
+                ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(AppStrings.loginRequired, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.textPrimary)),
+                    Text(
+                      AppStrings.loginRequired,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: colors.textPrimary,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(AppStrings.loginGooglePrompt, style: TextStyle(fontSize: 12, color: colors.textTertiary)),
+                    Text(
+                      AppStrings.loginGooglePrompt,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.textTertiary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -499,7 +610,9 @@ class _ProfileCard extends StatelessWidget {
       );
     }
 
-    final nickname = nicknameState.nickname.isNotEmpty ? nicknameState.nickname : '';
+    final nickname = nicknameState.nickname.isNotEmpty
+        ? nicknameState.nickname
+        : '';
 
     return Container(
       width: double.infinity,
@@ -532,12 +645,12 @@ class _ProfileCard extends StatelessWidget {
               child: _isKakaoUser()
                   ? _kakaoAvatar()
                   : user!.photoUrl != null
-                      ? Image.network(
-                          user!.photoUrl!,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => _defaultAvatar(colors),
-                        )
-                      : _defaultAvatar(colors),
+                  ? Image.network(
+                      user!.photoUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => _defaultAvatar(colors),
+                    )
+                  : _defaultAvatar(colors),
             ),
           ),
           const SizedBox(height: 12),
@@ -550,13 +663,20 @@ class _ProfileCard extends StatelessWidget {
                 const SizedBox(
                   width: 14,
                   height: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accent),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.accent,
+                  ),
                 )
               else
                 Flexible(
                   child: Text(
                     nickname,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: colors.textPrimary),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: colors.textPrimary,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -575,7 +695,9 @@ class _ProfileCard extends StatelessWidget {
                     child: Icon(
                       Icons.edit_rounded,
                       size: 13,
-                      color: nicknameState.canChange ? AppColors.accent : colors.inactive,
+                      color: nicknameState.canChange
+                          ? AppColors.accent
+                          : colors.inactive,
                     ),
                   ),
                 ),
@@ -591,30 +713,47 @@ class _ProfileCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           // ── 레벨 뱃지 + 다음 레벨 힌트
-          Builder(builder: (context) {
-            final days = stats.totalResistHours ~/ 24;
-            final nextInfo = AppStrings.levelNextInfo(days);
-            return Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppColors.accent.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+          Builder(
+            builder: (context) {
+              final days = stats.totalResistHours ~/ 24;
+              final nextInfo = AppStrings.levelNextInfo(days);
+              return Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.accent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppColors.accent.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Text(
+                      AppStrings.levelBadge(days),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.accent,
+                      ),
+                    ),
                   ),
-                  child: Text(
-                    AppStrings.levelBadge(days),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.accent),
-                  ),
-                ),
-                if (nextInfo != null) ...[
-                  const SizedBox(height: 5),
-                  Text(nextInfo, style: TextStyle(fontSize: 10, color: context.colors.textTertiary)),
+                  if (nextInfo != null) ...[
+                    const SizedBox(height: 5),
+                    Text(
+                      nextInfo,
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: context.colors.textTertiary,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
-            );
-          }),
+              );
+            },
+          ),
           const SizedBox(height: 16),
           Divider(height: 1, color: AppColors.accent.withValues(alpha: 0.15)),
           const SizedBox(height: 16),
@@ -628,10 +767,16 @@ class _ProfileCard extends StatelessWidget {
                 label: AppStrings.myHeroResisted,
                 colors: colors,
               ),
-              Container(width: 1, height: 32, color: AppColors.accent.withValues(alpha: 0.2)),
+              Container(
+                width: 1,
+                height: 32,
+                color: AppColors.accent.withValues(alpha: 0.2),
+              ),
               _HeroStat(
                 emoji: '⏱',
-                value: stats.totalResistHours > 0 ? stats.formattedResistTime : '—',
+                value: stats.totalResistHours > 0
+                    ? stats.formattedResistTime
+                    : '—',
                 subLabel: stats.formattedResistSubLabel,
                 colors: colors,
               ),
@@ -699,23 +844,32 @@ class _HeroStat extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               value,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: colors.textPrimary),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: colors.textPrimary,
+              ),
             ),
           ],
         ),
         if (subLabel != null) ...[
           const SizedBox(height: 2),
-          Text(subLabel!, style: TextStyle(fontSize: 10, color: colors.textSecondary)),
+          Text(
+            subLabel!,
+            style: TextStyle(fontSize: 10, color: colors.textSecondary),
+          ),
         ],
         if (label != null) ...[
           const SizedBox(height: 3),
-          Text(label!, style: TextStyle(fontSize: 10, color: colors.textTertiary)),
+          Text(
+            label!,
+            style: TextStyle(fontSize: 10, color: colors.textTertiary),
+          ),
         ],
       ],
     );
   }
 }
-
 
 class _SectionTitle extends StatelessWidget {
   const _SectionTitle(this.title, {required this.colors});
@@ -726,7 +880,12 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: colors.textTertiary, letterSpacing: 0.5),
+      style: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: colors.textTertiary,
+        letterSpacing: 0.5,
+      ),
     );
   }
 }
@@ -748,7 +907,8 @@ class _SettingsGroup extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: colors.borderLight, indent: 52),
+            if (i > 0)
+              Divider(height: 1, color: colors.borderLight, indent: 52),
             items[i],
           ],
         ],
@@ -790,11 +950,17 @@ class _SettingsItem extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(fontSize: 14, color: labelColor ?? colors.textPrimary),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: labelColor ?? colors.textPrimary,
+                ),
               ),
             ),
             if (trailing != null) ...[
-              Text(trailing!, style: TextStyle(fontSize: 13, color: colors.textTertiary)),
+              Text(
+                trailing!,
+                style: TextStyle(fontSize: 13, color: colors.textTertiary),
+              ),
               const SizedBox(width: 4),
             ],
             if (labelColor == null && !hideChevron)
@@ -813,7 +979,7 @@ class _NotificationToggleCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(notificationSettingsNotifierProvider);
+    final enabled = ref.watch(notificationSettingsProvider);
 
     return Container(
       decoration: BoxDecoration(
@@ -825,7 +991,9 @@ class _NotificationToggleCard extends ConsumerWidget {
       child: Row(
         children: [
           Icon(
-            enabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined,
+            enabled
+                ? Icons.notifications_active_rounded
+                : Icons.notifications_off_outlined,
             size: 20,
             color: enabled ? AppColors.accent : colors.textTertiary,
           ),
@@ -850,7 +1018,7 @@ class _NotificationToggleCard extends ConsumerWidget {
             activeThumbColor: AppColors.accent,
             activeTrackColor: AppColors.accent.withValues(alpha: 0.5),
             onChanged: (v) =>
-                ref.read(notificationSettingsNotifierProvider.notifier).setEnabled(v),
+                ref.read(notificationSettingsProvider.notifier).setEnabled(v),
           ),
         ],
       ),
@@ -863,7 +1031,7 @@ class _ThemeToggleCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeNotifierProvider);
+    final themeMode = ref.watch(themeProvider);
     final colors = context.colors;
 
     final leadingIcon = switch (themeMode) {
@@ -889,7 +1057,10 @@ class _ThemeToggleCard extends ConsumerWidget {
           Icon(leadingIcon, size: 20, color: leadingColor),
           const SizedBox(width: 14),
           Expanded(
-            child: Text(AppStrings.myTheme, style: TextStyle(fontSize: 14, color: colors.textPrimary)),
+            child: Text(
+              AppStrings.myTheme,
+              style: TextStyle(fontSize: 14, color: colors.textPrimary),
+            ),
           ),
           Container(
             decoration: BoxDecoration(
@@ -902,19 +1073,19 @@ class _ThemeToggleCard extends ConsumerWidget {
                 _ThemeSegment(
                   icon: Icons.smartphone_rounded,
                   selected: themeMode == ThemeMode.system,
-                  onTap: () => ref.read(themeNotifierProvider.notifier).setSystem(),
+                  onTap: () => ref.read(themeProvider.notifier).setSystem(),
                 ),
                 const SizedBox(width: 4),
                 _ThemeSegment(
                   icon: Icons.light_mode_rounded,
                   selected: themeMode == ThemeMode.light,
-                  onTap: () => ref.read(themeNotifierProvider.notifier).setLight(),
+                  onTap: () => ref.read(themeProvider.notifier).setLight(),
                 ),
                 const SizedBox(width: 4),
                 _ThemeSegment(
                   icon: Icons.dark_mode_rounded,
                   selected: themeMode == ThemeMode.dark,
-                  onTap: () => ref.read(themeNotifierProvider.notifier).setDark(),
+                  onTap: () => ref.read(themeProvider.notifier).setDark(),
                 ),
               ],
             ),
@@ -950,7 +1121,11 @@ class _ThemeSegment extends StatelessWidget {
           color: selected ? AppColors.accent : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(icon, size: 16, color: selected ? Colors.white : colors.inactive),
+        child: Icon(
+          icon,
+          size: 16,
+          color: selected ? Colors.white : colors.inactive,
+        ),
       ),
     );
   }
@@ -968,14 +1143,38 @@ class _TermsPage extends StatelessWidget {
       title: AppStrings.myTerms,
       colors: colors,
       sections: const [
-        _PolicySection(title: AppPolicyStrings.terms1Title, body: AppPolicyStrings.terms1Body),
-        _PolicySection(title: AppPolicyStrings.terms2Title, body: AppPolicyStrings.terms2Body),
-        _PolicySection(title: AppPolicyStrings.terms3Title, body: AppPolicyStrings.terms3Body),
-        _PolicySection(title: AppPolicyStrings.terms4Title, body: AppPolicyStrings.terms4Body),
-        _PolicySection(title: AppPolicyStrings.terms5Title, body: AppPolicyStrings.terms5Body),
-        _PolicySection(title: AppPolicyStrings.terms6Title, body: AppPolicyStrings.terms6Body),
-        _PolicySection(title: AppPolicyStrings.terms7Title, body: AppPolicyStrings.terms7Body),
-        _PolicySection(title: AppPolicyStrings.termsAdditionalTitle, body: AppPolicyStrings.termsAdditionalBody),
+        _PolicySection(
+          title: AppPolicyStrings.terms1Title,
+          body: AppPolicyStrings.terms1Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms2Title,
+          body: AppPolicyStrings.terms2Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms3Title,
+          body: AppPolicyStrings.terms3Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms4Title,
+          body: AppPolicyStrings.terms4Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms5Title,
+          body: AppPolicyStrings.terms5Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms6Title,
+          body: AppPolicyStrings.terms6Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.terms7Title,
+          body: AppPolicyStrings.terms7Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.termsAdditionalTitle,
+          body: AppPolicyStrings.termsAdditionalBody,
+        ),
       ],
     );
   }
@@ -993,14 +1192,38 @@ class _PrivacyPage extends StatelessWidget {
       title: AppStrings.myPrivacy,
       colors: colors,
       sections: const [
-        _PolicySection(title: AppPolicyStrings.privacy1Title, body: AppPolicyStrings.privacy1Body),
-        _PolicySection(title: AppPolicyStrings.privacy2Title, body: AppPolicyStrings.privacy2Body),
-        _PolicySection(title: AppPolicyStrings.privacy3Title, body: AppPolicyStrings.privacy3Body),
-        _PolicySection(title: AppPolicyStrings.privacy4Title, body: AppPolicyStrings.privacy4Body),
-        _PolicySection(title: AppPolicyStrings.privacy5Title, body: AppPolicyStrings.privacy5Body),
-        _PolicySection(title: AppPolicyStrings.privacy6Title, body: AppPolicyStrings.privacy6Body),
-        _PolicySection(title: AppPolicyStrings.privacy7Title, body: AppPolicyStrings.privacy7Body),
-        _PolicySection(title: AppPolicyStrings.privacy8Title, body: AppPolicyStrings.privacy8Body),
+        _PolicySection(
+          title: AppPolicyStrings.privacy1Title,
+          body: AppPolicyStrings.privacy1Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy2Title,
+          body: AppPolicyStrings.privacy2Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy3Title,
+          body: AppPolicyStrings.privacy3Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy4Title,
+          body: AppPolicyStrings.privacy4Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy5Title,
+          body: AppPolicyStrings.privacy5Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy6Title,
+          body: AppPolicyStrings.privacy6Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy7Title,
+          body: AppPolicyStrings.privacy7Body,
+        ),
+        _PolicySection(
+          title: AppPolicyStrings.privacy8Title,
+          body: AppPolicyStrings.privacy8Body,
+        ),
       ],
     );
   }
@@ -1027,19 +1250,28 @@ class _PolicyScaffold extends StatelessWidget {
         backgroundColor: colors.background,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: colors.textPrimary),
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: colors.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           title,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: colors.textPrimary),
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            color: colors.textPrimary,
+          ),
         ),
       ),
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         itemCount: sections.length,
         separatorBuilder: (context, i) => const SizedBox(height: 20),
-        itemBuilder: (_, i) => _PolicySectionWidget(section: sections[i], colors: colors),
+        itemBuilder: (_, i) =>
+            _PolicySectionWidget(section: sections[i], colors: colors),
       ),
     );
   }
@@ -1098,12 +1330,20 @@ class _LearnDetailPage extends StatelessWidget {
         backgroundColor: colors.background,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: colors.textPrimary),
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: colors.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           AppStrings.myLearning,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: colors.textPrimary),
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            color: colors.textPrimary,
+          ),
         ),
       ),
       body: SingleChildScrollView(
@@ -1120,7 +1360,8 @@ class _NicknameEditDialog extends ConsumerStatefulWidget {
   const _NicknameEditDialog();
 
   @override
-  ConsumerState<_NicknameEditDialog> createState() => _NicknameEditDialogState();
+  ConsumerState<_NicknameEditDialog> createState() =>
+      _NicknameEditDialogState();
 }
 
 class _NicknameEditDialogState extends ConsumerState<_NicknameEditDialog> {
@@ -1146,7 +1387,7 @@ class _NicknameEditDialogState extends ConsumerState<_NicknameEditDialog> {
       _errorMessage = null;
     });
 
-    final error = await ref.read(nicknameNotifierProvider.notifier).setNickname(nick);
+    final error = await ref.read(nicknameProvider.notifier).setNickname(nick);
 
     if (!mounted) return;
 
@@ -1163,19 +1404,26 @@ class _NicknameEditDialogState extends ConsumerState<_NicknameEditDialog> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final nicknameState = ref.watch(nicknameNotifierProvider);
+    final nicknameState = ref.watch(nicknameProvider);
     final canChange = nicknameState.canChange;
 
     return AlertDialog(
       backgroundColor: colors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(AppStrings.nicknameChangeTitle, style: TextStyle(color: colors.textPrimary, fontSize: 16)),
+      title: Text(
+        AppStrings.nicknameChangeTitle,
+        style: TextStyle(color: colors.textPrimary, fontSize: 16),
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            canChange ? AppStrings.nicknameChangeInfo : AppStrings.nicknameChangeDays(nicknameState.daysUntilNextChange),
+            canChange
+                ? AppStrings.nicknameChangeInfo
+                : AppStrings.nicknameChangeDays(
+                    nicknameState.daysUntilNextChange,
+                  ),
             style: TextStyle(
               color: canChange ? colors.textSecondary : AppColors.yellow,
               fontSize: 13,
@@ -1196,12 +1444,30 @@ class _NicknameEditDialogState extends ConsumerState<_NicknameEditDialog> {
                 filled: true,
                 fillColor: colors.background,
                 counterText: '',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.accent)),
-                errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
-                focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: colors.border),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: colors.border),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: AppColors.accent),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: AppColors.red),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: AppColors.red),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
               ),
             ),
           ],
@@ -1210,42 +1476,93 @@ class _NicknameEditDialogState extends ConsumerState<_NicknameEditDialog> {
       actions: [
         TextButton(
           onPressed: _isLoading ? null : () => Navigator.of(context).pop(),
-          child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+          child: Text(
+            AppStrings.cancel,
+            style: TextStyle(color: colors.textSecondary),
+          ),
         ),
         if (canChange)
           TextButton(
             onPressed: _isLoading ? null : _submit,
             child: _isLoading
-                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accent))
-                : const Text(AppStrings.nicknameChangeButton, style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600)),
-        ),
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.accent,
+                    ),
+                  )
+                : const Text(
+                    AppStrings.nicknameChangeButton,
+                    style: TextStyle(
+                      color: AppColors.accent,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+          ),
       ],
     );
   }
 }
 
-
-
 // ── 저축 목표 추가 다이얼로그 ─────────────────────────────
 
-const _kGoalEmojis = ['🏠', '✈️', '🚗', '📱', '💍', '🎓', '💻', '🌴', '🎯', '💰', '👜', '🏋️'];
+const _kGoalEmojis = [
+  '🏠',
+  '✈️',
+  '🚗',
+  '📱',
+  '💍',
+  '🎓',
+  '💻',
+  '🌴',
+  '🎯',
+  '💰',
+  '👜',
+  '🏋️',
+];
 const _kGoalSuggestions = ['내집마련', '여행', '차 구매', '노트북', '결혼'];
 
-InputDecoration _goalInputDecoration(AppColors colors, String hint, String? error, {String? prefix}) {
+InputDecoration _goalInputDecoration(
+  AppColors colors,
+  String hint,
+  String? error, {
+  String? prefix,
+}) {
   return InputDecoration(
     hintText: hint,
     hintStyle: TextStyle(color: colors.textTertiary, fontSize: 13),
     errorText: error,
     prefixText: prefix,
-    prefixStyle: TextStyle(color: colors.textPrimary, fontSize: 14, fontWeight: FontWeight.w500),
+    prefixStyle: TextStyle(
+      color: colors.textPrimary,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+    ),
     filled: true,
     fillColor: colors.background,
     counterText: '',
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.accent)),
-    errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
-    focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(color: colors.border),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(color: colors.border),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: AppColors.accent),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: AppColors.red),
+    ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: AppColors.red),
+    ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
   );
 }
@@ -1284,10 +1601,13 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
   }
 
   void _addAmount(int delta) {
-    final current = int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
+    final current =
+        int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
     final updated = current + delta;
     _amountController.text = _commaFormat(updated);
-    _amountController.selection = TextSelection.collapsed(offset: _amountController.text.length);
+    _amountController.selection = TextSelection.collapsed(
+      offset: _amountController.text.length,
+    );
     setState(() => _amountError = null);
   }
 
@@ -1295,23 +1615,30 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
     final title = _titleController.text.trim();
     final amount = int.tryParse(_amountController.text.replaceAll(',', ''));
     setState(() {
-      _titleError = title.isEmpty ? AppStrings.mySavingsGoalTitleRequired : null;
-      _amountError = (amount == null || amount <= 0) ? AppStrings.mySavingsGoalAmountRequired : null;
+      _titleError = title.isEmpty
+          ? AppStrings.mySavingsGoalTitleRequired
+          : null;
+      _amountError = (amount == null || amount <= 0)
+          ? AppStrings.mySavingsGoalAmountRequired
+          : null;
     });
     if (_titleError != null || _amountError != null) return;
-    widget.onAdd(SavingsGoal(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: title,
-      targetAmount: amount!,
-      emoji: _selectedEmoji,
-    ));
+    widget.onAdd(
+      SavingsGoal(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        title: title,
+        targetAmount: amount!,
+        emoji: _selectedEmoji,
+      ),
+    );
     Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final amountVal = int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
+    final amountVal =
+        int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
 
     return AlertDialog(
       backgroundColor: colors.surface,
@@ -1320,7 +1647,12 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
       contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       title: Text(
         AppStrings.goalAddDialogTitle,
-        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colors.textPrimary, height: 1.3),
+        style: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+          color: colors.textPrimary,
+          height: 1.3,
+        ),
       ),
       content: SingleChildScrollView(
         child: Column(
@@ -1346,21 +1678,35 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
               autofocus: true,
               maxLength: 20,
               style: TextStyle(color: colors.textPrimary, fontSize: 14),
-              onChanged: (_) { if (_titleError != null) setState(() => _titleError = null); },
-              decoration: _goalInputDecoration(colors, AppStrings.goalTitleHintAdd, _titleError),
+              onChanged: (_) {
+                if (_titleError != null) setState(() => _titleError = null);
+              },
+              decoration: _goalInputDecoration(
+                colors,
+                AppStrings.goalTitleHintAdd,
+                _titleError,
+              ),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: _amountController,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, _GoalAmountFormatter()],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                _GoalAmountFormatter(),
+              ],
               style: TextStyle(color: colors.textPrimary, fontSize: 14),
               onChanged: (_) {
                 if (_amountError != null) setState(() => _amountError = null);
                 setState(() {});
               },
               onSubmitted: (_) => _submit(),
-              decoration: _goalInputDecoration(colors, AppStrings.goalAmountFieldHint, _amountError, prefix: '₩ '),
+              decoration: _goalInputDecoration(
+                colors,
+                AppStrings.goalAmountFieldHint,
+                _amountError,
+                prefix: '₩ ',
+              ),
             ),
             const SizedBox(height: 8),
             _QuickAmountChips(onAdd: _addAmount, colors: colors),
@@ -1368,14 +1714,21 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.green.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
                   AppStrings.goalMotivation,
-                  style: TextStyle(fontSize: 12, color: AppColors.green, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.green,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -1385,11 +1738,20 @@ class _AddGoalDialogState extends State<_AddGoalDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+          child: Text(
+            AppStrings.cancel,
+            style: TextStyle(color: colors.textSecondary),
+          ),
         ),
         TextButton(
           onPressed: _submit,
-          child: const Text(AppStrings.goalSetButton, style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w700)),
+          child: const Text(
+            AppStrings.goalSetButton,
+            style: TextStyle(
+              color: AppColors.accent,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ),
       ],
     );
@@ -1423,7 +1785,9 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.goal.title);
-    _amountController = TextEditingController(text: _commaFormat(widget.goal.targetAmount));
+    _amountController = TextEditingController(
+      text: _commaFormat(widget.goal.targetAmount),
+    );
     _selectedEmoji = widget.goal.emoji;
   }
 
@@ -1435,10 +1799,13 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
   }
 
   void _addAmount(int delta) {
-    final current = int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
+    final current =
+        int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
     final updated = current + delta;
     _amountController.text = _commaFormat(updated);
-    _amountController.selection = TextSelection.collapsed(offset: _amountController.text.length);
+    _amountController.selection = TextSelection.collapsed(
+      offset: _amountController.text.length,
+    );
     setState(() => _amountError = null);
   }
 
@@ -1446,11 +1813,21 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
     final title = _titleController.text.trim();
     final amount = int.tryParse(_amountController.text.replaceAll(',', ''));
     setState(() {
-      _titleError = title.isEmpty ? AppStrings.mySavingsGoalTitleRequired : null;
-      _amountError = (amount == null || amount <= 0) ? AppStrings.mySavingsGoalAmountRequired : null;
+      _titleError = title.isEmpty
+          ? AppStrings.mySavingsGoalTitleRequired
+          : null;
+      _amountError = (amount == null || amount <= 0)
+          ? AppStrings.mySavingsGoalAmountRequired
+          : null;
     });
     if (_titleError != null || _amountError != null) return;
-    widget.onUpdate(widget.goal.copyWith(title: title, targetAmount: amount!, emoji: _selectedEmoji));
+    widget.onUpdate(
+      widget.goal.copyWith(
+        title: title,
+        targetAmount: amount!,
+        emoji: _selectedEmoji,
+      ),
+    );
     Navigator.of(context).pop();
   }
 
@@ -1462,7 +1839,8 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final amountVal = int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
+    final amountVal =
+        int.tryParse(_amountController.text.replaceAll(',', '')) ?? 0;
 
     return AlertDialog(
       backgroundColor: colors.surface,
@@ -1471,7 +1849,11 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
       contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       title: Text(
         AppStrings.goalEditDialogTitle,
-        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colors.textPrimary),
+        style: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w700,
+          color: colors.textPrimary,
+        ),
       ),
       content: SingleChildScrollView(
         child: Column(
@@ -1488,21 +1870,35 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
               controller: _titleController,
               maxLength: 20,
               style: TextStyle(color: colors.textPrimary, fontSize: 14),
-              onChanged: (_) { if (_titleError != null) setState(() => _titleError = null); },
-              decoration: _goalInputDecoration(colors, AppStrings.goalTitleHintEdit, _titleError),
+              onChanged: (_) {
+                if (_titleError != null) setState(() => _titleError = null);
+              },
+              decoration: _goalInputDecoration(
+                colors,
+                AppStrings.goalTitleHintEdit,
+                _titleError,
+              ),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: _amountController,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, _GoalAmountFormatter()],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                _GoalAmountFormatter(),
+              ],
               style: TextStyle(color: colors.textPrimary, fontSize: 14),
               onChanged: (_) {
                 if (_amountError != null) setState(() => _amountError = null);
                 setState(() {});
               },
               onSubmitted: (_) => _submit(),
-              decoration: _goalInputDecoration(colors, AppStrings.goalAmountFieldHint, _amountError, prefix: '₩ '),
+              decoration: _goalInputDecoration(
+                colors,
+                AppStrings.goalAmountFieldHint,
+                _amountError,
+                prefix: '₩ ',
+              ),
             ),
             const SizedBox(height: 8),
             _QuickAmountChips(onAdd: _addAmount, colors: colors),
@@ -1510,14 +1906,21 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.green.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
                   AppStrings.goalMotivation,
-                  style: TextStyle(fontSize: 12, color: AppColors.green, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.green,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -1528,7 +1931,11 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
               child: Center(
                 child: Text(
                   AppStrings.mySavingsGoalDeleteButton,
-                  style: TextStyle(fontSize: 11, color: colors.textTertiary, decoration: TextDecoration.underline),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: colors.textTertiary,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ),
@@ -1538,11 +1945,20 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+          child: Text(
+            AppStrings.cancel,
+            style: TextStyle(color: colors.textSecondary),
+          ),
         ),
         TextButton(
           onPressed: _submit,
-          child: const Text(AppStrings.goalUpdateButton, style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w700)),
+          child: const Text(
+            AppStrings.goalUpdateButton,
+            style: TextStyle(
+              color: AppColors.accent,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ),
       ],
     );
@@ -1552,7 +1968,11 @@ class _UpdateGoalDialogState extends State<_UpdateGoalDialog> {
 // ── 목표 설정 공유 헬퍼 위젯 ──────────────────────────────
 
 class _GoalEmojiPicker extends StatelessWidget {
-  const _GoalEmojiPicker({required this.selected, required this.onSelect, required this.colors});
+  const _GoalEmojiPicker({
+    required this.selected,
+    required this.onSelect,
+    required this.colors,
+  });
   final String selected;
   final ValueChanged<String> onSelect;
   final AppColors colors;
@@ -1580,7 +2000,13 @@ class _GoalEmojiPicker extends StatelessWidget {
                 width: isSelected ? 2 : 1,
               ),
               boxShadow: isSelected
-                  ? [BoxShadow(color: AppColors.accent.withValues(alpha: 0.28), blurRadius: 8, offset: const Offset(0, 2))]
+                  ? [
+                      BoxShadow(
+                        color: AppColors.accent.withValues(alpha: 0.28),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ]
                   : null,
             ),
             child: Center(
@@ -1613,7 +2039,10 @@ class _GoalSuggestionChips extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: colors.border),
             ),
-            child: Text(s, style: TextStyle(fontSize: 12, color: colors.textSecondary)),
+            child: Text(
+              s,
+              style: TextStyle(fontSize: 12, color: colors.textSecondary),
+            ),
           ),
         );
       }).toList(),
@@ -1630,18 +2059,34 @@ class _QuickAmountChips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _AmountChip(label: AppStrings.goalQuickAdd1M, amount: 1000000, onAdd: onAdd),
+        _AmountChip(
+          label: AppStrings.goalQuickAdd1M,
+          amount: 1000000,
+          onAdd: onAdd,
+        ),
         const SizedBox(width: 6),
-        _AmountChip(label: AppStrings.goalQuickAdd5M, amount: 5000000, onAdd: onAdd),
+        _AmountChip(
+          label: AppStrings.goalQuickAdd5M,
+          amount: 5000000,
+          onAdd: onAdd,
+        ),
         const SizedBox(width: 6),
-        _AmountChip(label: AppStrings.goalQuickAdd10M, amount: 10000000, onAdd: onAdd),
+        _AmountChip(
+          label: AppStrings.goalQuickAdd10M,
+          amount: 10000000,
+          onAdd: onAdd,
+        ),
       ],
     );
   }
 }
 
 class _AmountChip extends StatelessWidget {
-  const _AmountChip({required this.label, required this.amount, required this.onAdd});
+  const _AmountChip({
+    required this.label,
+    required this.amount,
+    required this.onAdd,
+  });
   final String label;
   final int amount;
   final ValueChanged<int> onAdd;
@@ -1659,7 +2104,11 @@ class _AmountChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: const TextStyle(fontSize: 11, color: AppColors.accent, fontWeight: FontWeight.w600),
+          style: const TextStyle(
+            fontSize: 11,
+            color: AppColors.accent,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );
@@ -1668,7 +2117,10 @@ class _AmountChip extends StatelessWidget {
 
 class _GoalAmountFormatter extends TextInputFormatter {
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue newVal) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue old,
+    TextEditingValue newVal,
+  ) {
     final digits = newVal.text.replaceAll(',', '');
     if (digits.isEmpty) return newVal.copyWith(text: '');
     final n = int.tryParse(digits);
@@ -1680,4 +2132,3 @@ class _GoalAmountFormatter extends TextInputFormatter {
     );
   }
 }
-

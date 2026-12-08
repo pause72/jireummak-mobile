@@ -27,7 +27,8 @@ class NotificationService {
     // ── 타임존 초기화 (기기의 실제 로컬 타임존 설정) ──────
     tz.initializeTimeZones();
     try {
-      final timeZoneName = await FlutterTimezone.getLocalTimezone();
+      final timeZoneInfo = await FlutterTimezone.getLocalTimezone();
+      final timeZoneName = timeZoneInfo.identifier;
       tz.setLocalLocation(tz.getLocation(timeZoneName));
       debugPrint('[NotificationService] 타임존: $timeZoneName');
     } catch (e) {
@@ -49,15 +50,17 @@ class NotificationService {
     );
 
     await _plugin.initialize(
-      const InitializationSettings(android: android, iOS: ios),
+      settings: const InitializationSettings(android: android, iOS: ios),
       onDidReceiveNotificationResponse: (details) {
         debugPrint('[NotificationService] 알림 탭: ${details.payload}');
       },
     );
 
     // ── iOS 권한 명시적 요청 ──────────────────────────────
-    final iosImpl = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final iosImpl = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (iosImpl != null) {
       final granted = await iosImpl.requestPermissions(
         alert: true,
@@ -68,13 +71,14 @@ class NotificationService {
     }
 
     // ── Android 권한 요청 ─────────────────────────────────
-    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final androidImpl = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidImpl != null) {
       await androidImpl.requestNotificationsPermission();
       await androidImpl.requestExactAlarmsPermission();
-      _canExact =
-          await androidImpl.canScheduleExactNotifications() ?? false;
+      _canExact = await androidImpl.canScheduleExactNotifications() ?? false;
       debugPrint('[NotificationService] 정확한 알람 권한: $_canExact');
     }
   }
@@ -121,14 +125,12 @@ class NotificationService {
 
     try {
       await _plugin.zonedSchedule(
-        _notificationId(item.id),
-        AppStrings.notif72hTitle,
-        AppStrings.notif72hBody(item.name),
-        scheduledAt,
-        details,
+        id: _notificationId(item.id),
+        title: AppStrings.notif72hTitle,
+        body: AppStrings.notif72hBody(item.name),
+        scheduledDate: scheduledAt,
+        notificationDetails: details,
         androidScheduleMode: scheduleMode,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
         payload: item.id,
       );
       debugPrint('[NotificationService] ✅ 예약 완료 → $scheduledAt');
@@ -138,7 +140,7 @@ class NotificationService {
   }
 
   Future<void> cancelWishNotifications(String itemId) async {
-    await _plugin.cancel(_notificationId(itemId));
+    await _plugin.cancel(id: _notificationId(itemId));
     debugPrint('[NotificationService] 취소 완료: $itemId');
   }
 }

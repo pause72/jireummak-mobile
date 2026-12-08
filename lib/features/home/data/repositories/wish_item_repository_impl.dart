@@ -12,7 +12,7 @@ part 'wish_item_repository_impl.g.dart';
 @riverpod
 WishItemRepository wishItemRepository(Ref ref) {
   final authAsync = ref.watch(authStateProvider);
-  final uid = authAsync.valueOrNull?.uid;
+  final uid = authAsync.value?.uid;
 
   if (uid == null) {
     return _EmptyWishItemRepository();
@@ -39,10 +39,8 @@ class FirestoreWishItemRepository implements WishItemRepository {
   List<WishItem> get items => List.unmodifiable(_cached);
 
   @override
-  Stream<List<WishItem>> get itemsStream => _col
-      .orderBy('createdAt', descending: true)
-      .snapshots()
-      .map((snap) {
+  Stream<List<WishItem>> get itemsStream =>
+      _col.orderBy('createdAt', descending: true).snapshots().map((snap) {
         final list = snap.docs.map(_fromDoc).toList();
         _cached = list;
         return list;
@@ -54,7 +52,12 @@ class FirestoreWishItemRepository implements WishItemRepository {
   }
 
   @override
-  Future<void> updateItem(String id, {required String name, double? price, String? reason}) async {
+  Future<void> updateItem(
+    String id, {
+    required String name,
+    double? price,
+    String? reason,
+  }) async {
     await _col.doc(id).update({'name': name, 'price': price, 'reason': reason});
   }
 
@@ -62,7 +65,11 @@ class FirestoreWishItemRepository implements WishItemRepository {
   Future<void> updateStatus(String id, WishItemStatus status) async {
     final now = DateTime.now();
     _cached = _cached
-        .map((item) => item.id == id ? item.copyWith(status: status, decidedAt: now) : item)
+        .map(
+          (item) => item.id == id
+              ? item.copyWith(status: status, decidedAt: now)
+              : item,
+        )
         .toList();
     await _col.doc(id).update({
       'status': status.name,
@@ -71,9 +78,20 @@ class FirestoreWishItemRepository implements WishItemRepository {
   }
 
   @override
-  Future<void> updateReasons(String id, {required List<String> buyReasons, required List<String> resistReasons}) async {
+  Future<void> updateReasons(
+    String id, {
+    required List<String> buyReasons,
+    required List<String> resistReasons,
+  }) async {
     _cached = _cached
-        .map((item) => item.id == id ? item.copyWith(buyReasons: buyReasons, resistReasons: resistReasons) : item)
+        .map(
+          (item) => item.id == id
+              ? item.copyWith(
+                  buyReasons: buyReasons,
+                  resistReasons: resistReasons,
+                )
+              : item,
+        )
         .toList();
     await _col.doc(id).update({
       'buyReasons': buyReasons,
@@ -103,11 +121,13 @@ class FirestoreWishItemRepository implements WishItemRepository {
     final decidedAt = data['decidedAt'] != null
         ? (data['decidedAt'] as Timestamp).toDate()
         : null;
-    final buyReasons = (data['buyReasons'] as List<dynamic>?)
+    final buyReasons =
+        (data['buyReasons'] as List<dynamic>?)
             ?.map((e) => e as String)
             .toList() ??
         [];
-    final resistReasons = (data['resistReasons'] as List<dynamic>?)
+    final resistReasons =
+        (data['resistReasons'] as List<dynamic>?)
             ?.map((e) => e as String)
             .toList() ??
         [];
@@ -126,16 +146,17 @@ class FirestoreWishItemRepository implements WishItemRepository {
   }
 
   static Map<String, dynamic> _toFirestore(WishItem item) => {
-        'name': item.name,
-        'price': item.price,
-        'category': item.category,
-        'reason': item.reason,
-        'createdAt': Timestamp.fromDate(item.createdAt),
-        if (item.decidedAt != null) 'decidedAt': Timestamp.fromDate(item.decidedAt!),
-        'status': item.status.name,
-        'buyReasons': item.buyReasons,
-        'resistReasons': item.resistReasons,
-      };
+    'name': item.name,
+    'price': item.price,
+    'category': item.category,
+    'reason': item.reason,
+    'createdAt': Timestamp.fromDate(item.createdAt),
+    if (item.decidedAt != null)
+      'decidedAt': Timestamp.fromDate(item.decidedAt!),
+    'status': item.status.name,
+    'buyReasons': item.buyReasons,
+    'resistReasons': item.resistReasons,
+  };
 }
 
 // ─── 미로그인 상태용 빈 구현 ─────────────────────────────────────────────────
@@ -151,13 +172,22 @@ class _EmptyWishItemRepository implements WishItemRepository {
   Future<void> addItem(WishItem item) async {}
 
   @override
-  Future<void> updateItem(String id, {required String name, double? price, String? reason}) async {}
+  Future<void> updateItem(
+    String id, {
+    required String name,
+    double? price,
+    String? reason,
+  }) async {}
 
   @override
   Future<void> updateStatus(String id, WishItemStatus status) async {}
 
   @override
-  Future<void> updateReasons(String id, {required List<String> buyReasons, required List<String> resistReasons}) async {}
+  Future<void> updateReasons(
+    String id, {
+    required List<String> buyReasons,
+    required List<String> resistReasons,
+  }) async {}
 
   @override
   Future<void> deleteItem(String id) async {}

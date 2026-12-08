@@ -14,7 +14,6 @@ import '../providers/wish_item_provider.dart';
 import '../widgets/empty_waiting_state.dart';
 import '../widgets/wish_item_card.dart';
 
-
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -25,7 +24,9 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.background,
-      floatingActionButton: _AddFab(onTap: () => _showAddItemSheet(context, ref)),
+      floatingActionButton: _AddFab(
+        onTap: () => _showAddItemSheet(context, ref),
+      ),
       body: SafeArea(
         child: items.isEmpty
             ? const EmptyWaitingState()
@@ -45,30 +46,30 @@ class HomePage extends ConsumerWidget {
                   ),
                   Expanded(
                     child: ListView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-                itemCount: items.length + 1,
-                itemBuilder: (_, i) {
-                  if (i == items.length) {
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Center(
-                        child: Text(
-                          AppStrings.homeWaitingFooter,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: context.colors.textTertiary,
-                            height: 1.7,
-                          ),
-                        ),
-                      ),
-                    );
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: WishItemCard(item: items[i], isFirst: i == 0),
-                  );
-                },
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+                      itemCount: items.length + 1,
+                      itemBuilder: (_, i) {
+                        if (i == items.length) {
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Center(
+                              child: Text(
+                                AppStrings.homeWaitingFooter,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: context.colors.textTertiary,
+                                  height: 1.7,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: WishItemCard(item: items[i], isFirst: i == 0),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -90,7 +91,11 @@ class HomePage extends ConsumerWidget {
     }
   }
 
-  void _openSheet(BuildContext context, WidgetRef ref, ScaffoldMessengerState messenger) {
+  void _openSheet(
+    BuildContext context,
+    WidgetRef ref,
+    ScaffoldMessengerState messenger,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -106,12 +111,18 @@ class HomePage extends ConsumerWidget {
   }
 
   void _showSuccessSnackbar(ScaffoldMessengerState messenger) {
-    final msg = AppStrings.motivationalMessages[Random().nextInt(AppStrings.motivationalMessages.length)];
+    final msg =
+        AppStrings.motivationalMessages[Random().nextInt(
+          AppStrings.motivationalMessages.length,
+        )];
     messenger.showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            const Text(AppStrings.homeSuccessSnackbarTitle, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            const Text(
+              AppStrings.homeSuccessSnackbarTitle,
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
             const SizedBox(width: 6),
             Expanded(child: Text(msg, style: const TextStyle(fontSize: 13))),
           ],
@@ -124,7 +135,11 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  void _showAdGateDialog(BuildContext context, WidgetRef ref, ScaffoldMessengerState messenger) {
+  void _showAdGateDialog(
+    BuildContext context,
+    WidgetRef ref,
+    ScaffoldMessengerState messenger,
+  ) {
     final colors = context.colors;
     showDialog<void>(
       context: context,
@@ -142,18 +157,30 @@ class HomePage extends ConsumerWidget {
                 color: AppColors.accent.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.play_circle_outline_rounded, color: AppColors.accent, size: 30),
+              child: const Icon(
+                Icons.play_circle_outline_rounded,
+                color: AppColors.accent,
+                size: 30,
+              ),
             ),
             const SizedBox(height: 16),
             Text(
               AppStrings.homeSlotFullTitle,
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colors.textPrimary),
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: colors.textPrimary,
+              ),
             ),
             const SizedBox(height: 10),
             Text(
               AppStrings.homeSlotFullBody(_freeSlots),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: colors.textSecondary, height: 1.6),
+              style: TextStyle(
+                fontSize: 14,
+                color: colors.textSecondary,
+                height: 1.6,
+              ),
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -165,19 +192,27 @@ class HomePage extends ConsumerWidget {
                   _watchAdAndAdd(context, ref, messenger);
                 },
                 icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                label: const Text(AppStrings.homeWatchAdButton, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                label: const Text(
+                  AppStrings.homeWatchAdButton,
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.accent,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(AppStrings.cancel, style: TextStyle(fontSize: 14, color: colors.textTertiary)),
+              child: Text(
+                AppStrings.cancel,
+                style: TextStyle(fontSize: 14, color: colors.textTertiary),
+              ),
             ),
           ],
         ),
@@ -185,7 +220,11 @@ class HomePage extends ConsumerWidget {
     );
   }
 
-  void _watchAdAndAdd(BuildContext context, WidgetRef ref, ScaffoldMessengerState messenger) {
+  void _watchAdAndAdd(
+    BuildContext context,
+    WidgetRef ref,
+    ScaffoldMessengerState messenger,
+  ) {
     RewardedAdService.instance.show(
       onRewarded: () {
         if (!context.mounted) return;
@@ -196,7 +235,9 @@ class HomePage extends ConsumerWidget {
           SnackBar(
             content: const Text(AppStrings.homeAdNotReady),
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 80),
           ),
         );
@@ -204,7 +245,6 @@ class HomePage extends ConsumerWidget {
     );
   }
 }
-
 
 class _AddItemSheet extends StatefulWidget {
   const _AddItemSheet({required this.ref, this.onCompleted});
@@ -259,13 +299,25 @@ class _AddItemSheetState extends State<_AddItemSheet> {
           children: [
             if (cameraAvailable)
               ListTile(
-                leading: Icon(Icons.camera_alt_outlined, color: colors.textPrimary),
-                title: Text(AppStrings.homeImagePickerCamera, style: TextStyle(color: colors.textPrimary)),
+                leading: Icon(
+                  Icons.camera_alt_outlined,
+                  color: colors.textPrimary,
+                ),
+                title: Text(
+                  AppStrings.homeImagePickerCamera,
+                  style: TextStyle(color: colors.textPrimary),
+                ),
                 onTap: () => Navigator.of(dialogCtx).pop(ImageSource.camera),
               ),
             ListTile(
-              leading: Icon(Icons.photo_library_outlined, color: colors.textPrimary),
-              title: Text(AppStrings.homeImagePickerGallery, style: TextStyle(color: colors.textPrimary)),
+              leading: Icon(
+                Icons.photo_library_outlined,
+                color: colors.textPrimary,
+              ),
+              title: Text(
+                AppStrings.homeImagePickerGallery,
+                style: TextStyle(color: colors.textPrimary),
+              ),
               onTap: () => Navigator.of(dialogCtx).pop(ImageSource.gallery),
             ),
           ],
@@ -278,7 +330,9 @@ class _AddItemSheetState extends State<_AddItemSheet> {
 
   Future<void> _submit() async {
     final name = _nameController.text.trim();
-    final price = double.tryParse(_priceController.text.trim().replaceAll(',', ''));
+    final price = double.tryParse(
+      _priceController.text.trim().replaceAll(',', ''),
+    );
 
     final nameError = name.isEmpty ? AppStrings.homeItemNameRequired : null;
     final priceError = price == null ? AppStrings.homePriceRequired : null;
@@ -301,7 +355,11 @@ class _AddItemSheetState extends State<_AddItemSheet> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           AppStrings.homeConfirmTitle,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: colors.textPrimary),
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: colors.textPrimary,
+          ),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -309,7 +367,11 @@ class _AddItemSheetState extends State<_AddItemSheet> {
           children: [
             Text(
               name,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.textPrimary),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: colors.textPrimary,
+              ),
             ),
             if (price != null) ...[
               const SizedBox(height: 2),
@@ -321,18 +383,31 @@ class _AddItemSheetState extends State<_AddItemSheet> {
             const SizedBox(height: 14),
             Text(
               AppStrings.homeConfirmBody,
-              style: TextStyle(fontSize: 13, color: colors.textSecondary, height: 1.6),
+              style: TextStyle(
+                fontSize: 13,
+                color: colors.textSecondary,
+                height: 1.6,
+              ),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              AppStrings.cancel,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(AppStrings.homeConfirmButton, style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600)),
+            child: const Text(
+              AppStrings.homeConfirmButton,
+              style: TextStyle(
+                color: AppColors.accent,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
@@ -353,7 +428,9 @@ class _AddItemSheetState extends State<_AddItemSheet> {
     }
 
     final reason = _reasonController.text.trim();
-    widget.ref.read(wishItemNotifierProvider.notifier).addItem(
+    widget.ref
+        .read(wishItemProvider.notifier)
+        .addItem(
           id: itemId,
           name: name,
           price: price,
@@ -404,7 +481,9 @@ class _AddItemSheetState extends State<_AddItemSheet> {
             autofocus: true,
             maxLength: 20,
             errorText: _nameError,
-            onChanged: (_) { if (_nameError != null) setState(() => _nameError = null); },
+            onChanged: (_) {
+              if (_nameError != null) setState(() => _nameError = null);
+            },
           ),
           const SizedBox(height: 12),
           _Field(
@@ -417,7 +496,9 @@ class _AddItemSheetState extends State<_AddItemSheet> {
             ],
             prefixText: '₩  ',
             errorText: _priceError,
-            onChanged: (_) { if (_priceError != null) setState(() => _priceError = null); },
+            onChanged: (_) {
+              if (_priceError != null) setState(() => _priceError = null);
+            },
           ),
           const SizedBox(height: 12),
           _Field(
@@ -449,11 +530,17 @@ class _AddItemSheetState extends State<_AddItemSheet> {
                   ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
                   : const Text(
                       AppStrings.homeStartButton,
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
             ),
           ),
@@ -503,7 +590,11 @@ class _ImagePickerField extends StatelessWidget {
                   color: Colors.black.withValues(alpha: 0.55),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.close_rounded, size: 16, color: Colors.white),
+                child: const Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -524,7 +615,11 @@ class _ImagePickerField extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add_photo_alternate_outlined, size: 20, color: colors.inactive),
+            Icon(
+              Icons.add_photo_alternate_outlined,
+              size: 20,
+              color: colors.inactive,
+            ),
             const SizedBox(width: 8),
             Text(
               AppStrings.homeImagePickerLabel,
@@ -581,14 +676,20 @@ class _Field extends StatelessWidget {
         errorText: errorText,
         errorStyle: const TextStyle(fontSize: 12),
         filled: true,
-        fillColor: hasError ? AppColors.red.withValues(alpha: 0.05) : colors.background,
+        fillColor: hasError
+            ? AppColors.red.withValues(alpha: 0.05)
+            : colors.background,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: hasError ? const BorderSide(color: AppColors.red) : BorderSide.none,
+          borderSide: hasError
+              ? const BorderSide(color: AppColors.red)
+              : BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: hasError ? const BorderSide(color: AppColors.red) : BorderSide.none,
+          borderSide: hasError
+              ? const BorderSide(color: AppColors.red)
+              : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -596,7 +697,10 @@ class _Field extends StatelessWidget {
               ? const BorderSide(color: AppColors.red)
               : const BorderSide(color: AppColors.accent),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         counterStyle: TextStyle(fontSize: 11, color: colors.textTertiary),
       ),
     );
@@ -659,7 +763,10 @@ class _AddFab extends StatelessWidget {
 
 class _PriceCommaFormatter extends TextInputFormatter {
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue newVal) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue old,
+    TextEditingValue newVal,
+  ) {
     final digits = newVal.text.replaceAll(',', '');
     if (digits.isEmpty) return newVal.copyWith(text: '');
     final n = int.tryParse(digits);

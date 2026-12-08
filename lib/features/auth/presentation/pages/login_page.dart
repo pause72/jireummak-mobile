@@ -9,10 +9,10 @@ class LoginPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(authNotifierProvider);
+    final authState = ref.watch(authProvider);
     final isLoading = authState is AsyncLoading;
 
-    ref.listen(authNotifierProvider, (_, next) {
+    ref.listen(authProvider, (_, next) {
       if (next is AsyncError) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -110,14 +110,14 @@ class LoginPage extends ConsumerWidget {
                     _LoginButton.google(
                       isLoading: isLoading,
                       onPressed: () =>
-                          ref.read(authNotifierProvider.notifier).signInWithGoogle(),
+                          ref.read(authProvider.notifier).signInWithGoogle(),
                     ),
                     const SizedBox(height: 12),
                     // 카카오 버튼
                     _LoginButton.kakao(
                       isLoading: isLoading,
                       onPressed: () =>
-                          ref.read(authNotifierProvider.notifier).signInWithKakao(),
+                          ref.read(authProvider.notifier).signInWithKakao(),
                     ),
                     const SizedBox(height: 48),
                   ],
@@ -147,55 +147,53 @@ class _LoginButton extends StatelessWidget {
   factory _LoginButton.google({
     required VoidCallback onPressed,
     required bool isLoading,
-  }) =>
-      _LoginButton(
-        provider: _SocialProvider.google,
-        onPressed: onPressed,
-        isLoading: isLoading,
-      );
+  }) => _LoginButton(
+    provider: _SocialProvider.google,
+    onPressed: onPressed,
+    isLoading: isLoading,
+  );
 
   factory _LoginButton.kakao({
     required VoidCallback onPressed,
     required bool isLoading,
-  }) =>
-      _LoginButton(
-        provider: _SocialProvider.kakao,
-        onPressed: onPressed,
-        isLoading: isLoading,
-      );
+  }) => _LoginButton(
+    provider: _SocialProvider.kakao,
+    onPressed: onPressed,
+    isLoading: isLoading,
+  );
 
   final _SocialProvider provider;
   final VoidCallback onPressed;
   final bool isLoading;
 
   Color get _bgColor => switch (provider) {
-        _SocialProvider.google => const Color(0xFF1A2130),
-        _SocialProvider.kakao => const Color(0xFFFEE500),
-      };
+    _SocialProvider.google => const Color(0xFF1A2130),
+    _SocialProvider.kakao => const Color(0xFFFEE500),
+  };
 
   Color get _borderColor => switch (provider) {
-        _SocialProvider.google => const Color(0xFF252C3E),
-        _SocialProvider.kakao => const Color(0xFFFEE500),
-      };
+    _SocialProvider.google => const Color(0xFF252C3E),
+    _SocialProvider.kakao => const Color(0xFFFEE500),
+  };
 
   Color get _textColor => switch (provider) {
-        _SocialProvider.google => const Color(0xFFDDE9F7),
-        _SocialProvider.kakao => const Color(0xFF1A1200),
-      };
+    _SocialProvider.google => const Color(0xFFDDE9F7),
+    _SocialProvider.kakao => const Color(0xFF1A1200),
+  };
 
   String get _label => switch (provider) {
-        _SocialProvider.google => AppStrings.loginGoogleContinue,
-        _SocialProvider.kakao => AppStrings.loginKakaoContinue,
-      };
+    _SocialProvider.google => AppStrings.loginGoogleContinue,
+    _SocialProvider.kakao => AppStrings.loginKakaoContinue,
+  };
 
   Widget get _icon => switch (provider) {
-        _SocialProvider.google => SizedBox(
-            width: 20,
-            height: 20,
-            child: CustomPaint(painter: _GoogleLogoPainter()),
-          ),
-        _SocialProvider.kakao => const _KakaoLogo(),
-      };
+    _SocialProvider.google => SizedBox(
+      width: 20,
+      height: 20,
+      child: CustomPaint(painter: _GoogleLogoPainter()),
+    ),
+    _SocialProvider.kakao => const _KakaoLogo(),
+  };
 
   @override
   Widget build(BuildContext context) {

@@ -12,7 +12,7 @@ class SavingsGoalNotifier extends _$SavingsGoalNotifier {
 
   @override
   List<SavingsGoal> build() {
-    final user = ref.watch(authStateProvider).valueOrNull;
+    final user = ref.watch(authStateProvider).value;
     if (user == null) return [];
 
     // Firestore 실시간 스트림 구독 (계정 전환 시 ref가 재빌드되어 자동 해제)
@@ -21,15 +21,15 @@ class SavingsGoalNotifier extends _$SavingsGoalNotifier {
         .orderBy('createdAt')
         .snapshots()
         .listen((snap) {
-      state = snap.docs.map(_fromDoc).toList();
-    });
+          state = snap.docs.map(_fromDoc).toList();
+        });
     ref.onDispose(sub.cancel);
 
     return [];
   }
 
   Future<void> add(SavingsGoal goal) async {
-    final uid = ref.read(authStateProvider).valueOrNull?.uid;
+    final uid = ref.read(authStateProvider).value?.uid;
     if (uid == null) return;
     await _db.collection('users/$uid/savingsGoals').doc(goal.id).set({
       ..._toMap(goal),
@@ -38,7 +38,7 @@ class SavingsGoalNotifier extends _$SavingsGoalNotifier {
   }
 
   Future<void> update(SavingsGoal goal) async {
-    final uid = ref.read(authStateProvider).valueOrNull?.uid;
+    final uid = ref.read(authStateProvider).value?.uid;
     if (uid == null) return;
     // createdAt은 덮어쓰지 않음
     await _db
@@ -48,7 +48,7 @@ class SavingsGoalNotifier extends _$SavingsGoalNotifier {
   }
 
   Future<void> delete(String id) async {
-    final uid = ref.read(authStateProvider).valueOrNull?.uid;
+    final uid = ref.read(authStateProvider).value?.uid;
     if (uid == null) return;
     await _db.collection('users/$uid/savingsGoals').doc(id).delete();
   }
@@ -67,9 +67,9 @@ class SavingsGoalNotifier extends _$SavingsGoalNotifier {
   }
 
   static Map<String, dynamic> _toMap(SavingsGoal goal) => {
-        'title': goal.title,
-        'targetAmount': goal.targetAmount,
-        'currentAmount': goal.currentAmount,
-        'emoji': goal.emoji,
-      };
+    'title': goal.title,
+    'targetAmount': goal.targetAmount,
+    'currentAmount': goal.currentAmount,
+    'emoji': goal.emoji,
+  };
 }

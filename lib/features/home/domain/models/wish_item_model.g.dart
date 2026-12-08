@@ -19,11 +19,13 @@ _WishItem _$WishItemFromJson(Map<String, dynamic> json) => _WishItem(
   status:
       $enumDecodeNullable(_$WishItemStatusEnumMap, json['status']) ??
       WishItemStatus.waiting,
-  buyReasons: (json['buyReasons'] as List<dynamic>?)
+  buyReasons:
+      (json['buyReasons'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const [],
-  resistReasons: (json['resistReasons'] as List<dynamic>?)
+  resistReasons:
+      (json['resistReasons'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const [],

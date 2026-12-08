@@ -19,7 +19,7 @@ class ThemeNotifier extends _$ThemeNotifier {
 
   @override
   ThemeMode build() {
-    final prefs = ref.watch(sharedPreferencesProvider).valueOrNull;
+    final prefs = ref.watch(sharedPreferencesProvider).value;
     final stored = prefs?.getString(_kThemeKey);
     if (stored == null || stored == 'system') return ThemeMode.system;
     return stored == _dark ? ThemeMode.dark : ThemeMode.light;
@@ -38,6 +38,6 @@ class ThemeNotifier extends _$ThemeNotifier {
       ThemeMode.light => _light,
       ThemeMode.system => _system,
     };
-    ref.read(sharedPreferencesProvider).valueOrNull?.setString(_kThemeKey, value);
+    ref.read(sharedPreferencesProvider).value?.setString(_kThemeKey, value);
   }
 }

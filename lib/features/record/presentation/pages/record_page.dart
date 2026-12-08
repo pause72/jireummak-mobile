@@ -25,14 +25,16 @@ class _RecordPageState extends ConsumerState<RecordPage> {
   List<WishItem> _applyFilter(List<WishItem> items) {
     final byFilter = switch (_filter) {
       _Filter.all => items.where(
-          (i) =>
-              i.status == WishItemStatus.cancelled ||
-              i.status == WishItemStatus.purchased,
-        ),
-      _Filter.resisted =>
-        items.where((i) => i.status == WishItemStatus.cancelled),
-      _Filter.purchased =>
-        items.where((i) => i.status == WishItemStatus.purchased),
+        (i) =>
+            i.status == WishItemStatus.cancelled ||
+            i.status == WishItemStatus.purchased,
+      ),
+      _Filter.resisted => items.where(
+        (i) => i.status == WishItemStatus.cancelled,
+      ),
+      _Filter.purchased => items.where(
+        (i) => i.status == WishItemStatus.purchased,
+      ),
     }.toList();
 
     byFilter.sort(
@@ -50,10 +52,12 @@ class _RecordPageState extends ConsumerState<RecordPage> {
     final all = ref.watch(allItemsProvider);
     final colors = context.colors;
 
-    final resisted =
-        all.where((i) => i.status == WishItemStatus.cancelled).toList();
-    final purchased =
-        all.where((i) => i.status == WishItemStatus.purchased).toList();
+    final resisted = all
+        .where((i) => i.status == WishItemStatus.cancelled)
+        .toList();
+    final purchased = all
+        .where((i) => i.status == WishItemStatus.purchased)
+        .toList();
 
     final filtered = _applyFilter(all);
 
@@ -157,9 +161,19 @@ class _SummaryCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _StatRow(AppStrings.recordResistSuccessLabel, '${resisted.length}회', AppColors.green, colors),
+              _StatRow(
+                AppStrings.recordResistSuccessLabel,
+                '${resisted.length}회',
+                AppColors.green,
+                colors,
+              ),
               const SizedBox(height: 6),
-              _StatRow(AppStrings.recordPurchaseLabel, '${purchased.length}회', AppColors.yellow, colors),
+              _StatRow(
+                AppStrings.recordPurchaseLabel,
+                '${purchased.length}회',
+                AppColors.yellow,
+                colors,
+              ),
             ],
           ),
         ],
@@ -193,7 +207,10 @@ class _StatRow extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: TextStyle(fontSize: 11, color: colors.textSecondary)),
+        Text(
+          label,
+          style: TextStyle(fontSize: 11, color: colors.textSecondary),
+        ),
         const SizedBox(width: 6),
         Text(
           value,
@@ -228,29 +245,38 @@ class _FilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final filters = <({_Filter filter, String label, int count, IconData icon, Color color})>[
-      (
-        filter: _Filter.all,
-        label: AppStrings.recordFilterAll,
-        count: allCount,
-        icon: Icons.grid_view_rounded,
-        color: AppColors.accent,
-      ),
-      (
-        filter: _Filter.resisted,
-        label: AppStrings.recordFilterResisted,
-        count: resistedCount,
-        icon: Icons.self_improvement_rounded,
-        color: AppColors.green,
-      ),
-      (
-        filter: _Filter.purchased,
-        label: AppStrings.recordFilterPurchased,
-        count: purchasedCount,
-        icon: Icons.shopping_bag_outlined,
-        color: AppColors.yellow,
-      ),
-    ];
+    final filters =
+        <
+          ({
+            _Filter filter,
+            String label,
+            int count,
+            IconData icon,
+            Color color,
+          })
+        >[
+          (
+            filter: _Filter.all,
+            label: AppStrings.recordFilterAll,
+            count: allCount,
+            icon: Icons.grid_view_rounded,
+            color: AppColors.accent,
+          ),
+          (
+            filter: _Filter.resisted,
+            label: AppStrings.recordFilterResisted,
+            count: resistedCount,
+            icon: Icons.self_improvement_rounded,
+            color: AppColors.green,
+          ),
+          (
+            filter: _Filter.purchased,
+            label: AppStrings.recordFilterPurchased,
+            count: purchasedCount,
+            icon: Icons.shopping_bag_outlined,
+            color: AppColors.yellow,
+          ),
+        ];
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
@@ -293,11 +319,14 @@ class _FilterChips extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      entry.count > 0 ? '${entry.label} ${entry.count}' : entry.label,
+                      entry.count > 0
+                          ? '${entry.label} ${entry.count}'
+                          : entry.label,
                       style: TextStyle(
                         fontSize: 10,
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w400,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w400,
                         color: isSelected ? Colors.white : colors.textSecondary,
                       ),
                     ),
@@ -487,7 +516,7 @@ class _HistoryItemCard extends ConsumerWidget {
                     color: colors.surfaceHighlight,
                     textColor: colors.textSecondary,
                     onTap: () => ref
-                        .read(wishItemNotifierProvider.notifier)
+                        .read(wishItemProvider.notifier)
                         .updateStatus(item.id, WishItemStatus.cancelled),
                   ),
                 ),
@@ -499,7 +528,7 @@ class _HistoryItemCard extends ConsumerWidget {
                     color: AppColors.accent,
                     textColor: Colors.white,
                     onTap: () => ref
-                        .read(wishItemNotifierProvider.notifier)
+                        .read(wishItemProvider.notifier)
                         .updateStatus(item.id, WishItemStatus.purchased),
                   ),
                 ),
@@ -517,8 +546,8 @@ class _HistoryItemCard extends ConsumerWidget {
     final ago = diff.inDays > 0
         ? AppStrings.daysAgo(diff.inDays)
         : diff.inHours > 0
-            ? AppStrings.hoursAgo(diff.inHours)
-            : AppStrings.justNow;
+        ? AppStrings.hoursAgo(diff.inHours)
+        : AppStrings.justNow;
 
     return switch (item.status) {
       WishItemStatus.cancelled => AppStrings.recordResistedAgo(ago),
@@ -540,8 +569,17 @@ class _StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     if (status == WishItemStatus.waiting) {
-      if (isExpired) return _badge(AppStrings.cardDecisionBadge, AppColors.accent, Colors.white);
-      return _badge(AppStrings.badgeWaiting, colors.surfaceHighlight, colors.textSecondary);
+      if (isExpired)
+        return _badge(
+          AppStrings.cardDecisionBadge,
+          AppColors.accent,
+          Colors.white,
+        );
+      return _badge(
+        AppStrings.badgeWaiting,
+        colors.surfaceHighlight,
+        colors.textSecondary,
+      );
     }
     if (status == WishItemStatus.purchased) {
       return _badge(

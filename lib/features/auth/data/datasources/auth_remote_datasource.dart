@@ -4,8 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
-import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart'
-    as kakao;
+import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart' as kakao;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/constants/social_auth_config.dart';
@@ -14,14 +13,13 @@ part 'auth_remote_datasource.g.dart';
 
 @riverpod
 AuthRemoteDatasource authRemoteDatasource(Ref ref) {
-  return AuthRemoteDatasource(
-    FirebaseAuth.instance,
-    GoogleSignIn(),
-  );
+  return AuthRemoteDatasource(FirebaseAuth.instance, GoogleSignIn.instance);
 }
 
 class AuthRemoteDatasource {
   AuthRemoteDatasource(this._firebaseAuth, this._googleSignIn);
+
+  static Future<void>? _googleInitialization;
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
@@ -32,12 +30,13 @@ class AuthRemoteDatasource {
 
   // ── Google ────────────────────────────────────────────
   Future<UserCredential> signInWithGoogle() async {
-    final googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) throw Exception('Google 로그인이 취소되었습니다.');
+    _googleInitialization ??= _googleSignIn.initialize();
+    await _googleInitialization;
 
-    final googleAuth = await googleUser.authentication;
+    final googleUser = await _googleSignIn.authenticate();
+
+    final googleAuth = googleUser.authentication;
     final credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
     return _firebaseAuth.signInWithCredential(credential);

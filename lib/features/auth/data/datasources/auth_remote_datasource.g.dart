@@ -6,24 +6,53 @@ part of 'auth_remote_datasource.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$authRemoteDatasourceHash() =>
-    r'bc003386ea4e9d87ff8e8eb2bc3d6171a339ab4a';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [authRemoteDatasource].
 @ProviderFor(authRemoteDatasource)
-final authRemoteDatasourceProvider =
-    AutoDisposeProvider<AuthRemoteDatasource>.internal(
-      authRemoteDatasource,
-      name: r'authRemoteDatasourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$authRemoteDatasourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final authRemoteDatasourceProvider = AuthRemoteDatasourceProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef AuthRemoteDatasourceRef = AutoDisposeProviderRef<AuthRemoteDatasource>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class AuthRemoteDatasourceProvider
+    extends
+        $FunctionalProvider<
+          AuthRemoteDatasource,
+          AuthRemoteDatasource,
+          AuthRemoteDatasource
+        >
+    with $Provider<AuthRemoteDatasource> {
+  AuthRemoteDatasourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authRemoteDatasourceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authRemoteDatasourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthRemoteDatasource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AuthRemoteDatasource create(Ref ref) {
+    return authRemoteDatasource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthRemoteDatasource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthRemoteDatasource>(value),
+    );
+  }
+}
+
+String _$authRemoteDatasourceHash() =>
+    r'a9a0e3cf88289653a0cbcf6808c03f4cb58dd5f1';

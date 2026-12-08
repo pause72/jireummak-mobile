@@ -6,24 +6,53 @@ part of 'wish_item_repository_impl.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$wishItemRepositoryHash() =>
-    r'42462c630a5219b1c1a10efd7707836fef91d7c9';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [wishItemRepository].
 @ProviderFor(wishItemRepository)
-final wishItemRepositoryProvider =
-    AutoDisposeProvider<WishItemRepository>.internal(
-      wishItemRepository,
-      name: r'wishItemRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$wishItemRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final wishItemRepositoryProvider = WishItemRepositoryProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef WishItemRepositoryRef = AutoDisposeProviderRef<WishItemRepository>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class WishItemRepositoryProvider
+    extends
+        $FunctionalProvider<
+          WishItemRepository,
+          WishItemRepository,
+          WishItemRepository
+        >
+    with $Provider<WishItemRepository> {
+  WishItemRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'wishItemRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$wishItemRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<WishItemRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  WishItemRepository create(Ref ref) {
+    return wishItemRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WishItemRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WishItemRepository>(value),
+    );
+  }
+}
+
+String _$wishItemRepositoryHash() =>
+    r'4f9bfe7992f81b44e5d41d8da88fa97f47825248';

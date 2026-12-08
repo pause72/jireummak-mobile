@@ -15,15 +15,59 @@ String _nicknameKey(String uid) => 'user_nickname_$uid';
 String _lastChangedAtKey(String uid) => 'nickname_last_changed_at_$uid';
 
 const _adjectives = [
-  '빠른', '용감한', '행복한', '귀여운', '멋진', '신나는', '달리는', '뛰어난', '씩씩한',
-  '활발한', '느긋한', '당찬', '설레는', '반짝이는', '따뜻한', '시원한', '재빠른', '영리한',
-  '용맹한', '든든한', '날쌘', '차분한', '유쾌한', '상냥한', '강인한',
+  '빠른',
+  '용감한',
+  '행복한',
+  '귀여운',
+  '멋진',
+  '신나는',
+  '달리는',
+  '뛰어난',
+  '씩씩한',
+  '활발한',
+  '느긋한',
+  '당찬',
+  '설레는',
+  '반짝이는',
+  '따뜻한',
+  '시원한',
+  '재빠른',
+  '영리한',
+  '용맹한',
+  '든든한',
+  '날쌘',
+  '차분한',
+  '유쾌한',
+  '상냥한',
+  '강인한',
 ];
 
 const _nouns = [
-  '판다', '호랑이', '독수리', '고양이', '강아지', '코끼리', '기린', '곰', '여우', '토끼',
-  '사자', '늑대', '하마', '펭귄', '돌고래', '치타', '수달', '미어캣', '알파카', '코알라',
-  '너구리', '다람쥐', '오리', '햄스터', '거북이',
+  '판다',
+  '호랑이',
+  '독수리',
+  '고양이',
+  '강아지',
+  '코끼리',
+  '기린',
+  '곰',
+  '여우',
+  '토끼',
+  '사자',
+  '늑대',
+  '하마',
+  '펭귄',
+  '돌고래',
+  '치타',
+  '수달',
+  '미어캣',
+  '알파카',
+  '코알라',
+  '너구리',
+  '다람쥐',
+  '오리',
+  '햄스터',
+  '거북이',
 ];
 
 class NicknameState {
@@ -37,13 +81,15 @@ class NicknameState {
   final String nickname;
   final DateTime? lastChangedAt;
   final bool isLoading;
+
   /// Firestore 동기화 완료 여부 — false 동안엔 UI에서 로딩 표시
   final bool isInitialized;
 
   // 한 번도 변경 안 했거나 30일 이상 지났으면 변경 가능
   bool get canChange {
     if (lastChangedAt == null) return true;
-    return DateTime.now().difference(lastChangedAt!) >= const Duration(days: 30);
+    return DateTime.now().difference(lastChangedAt!) >=
+        const Duration(days: 30);
   }
 
   // 다음 변경까지 남은 일수 (canChange == true 이면 0)
@@ -53,10 +99,18 @@ class NicknameState {
     return 30 - elapsed.inDays;
   }
 
-  NicknameState copyWith({String? nickname, DateTime? lastChangedAt, bool? isLoading, bool? isInitialized, bool clearLastChangedAt = false}) {
+  NicknameState copyWith({
+    String? nickname,
+    DateTime? lastChangedAt,
+    bool? isLoading,
+    bool? isInitialized,
+    bool clearLastChangedAt = false,
+  }) {
     return NicknameState(
       nickname: nickname ?? this.nickname,
-      lastChangedAt: clearLastChangedAt ? null : (lastChangedAt ?? this.lastChangedAt),
+      lastChangedAt: clearLastChangedAt
+          ? null
+          : (lastChangedAt ?? this.lastChangedAt),
       isLoading: isLoading ?? this.isLoading,
       isInitialized: isInitialized ?? this.isInitialized,
     );
@@ -69,8 +123,8 @@ class NicknameNotifier extends _$NicknameNotifier {
 
   @override
   NicknameState build() {
-    final prefs = ref.watch(sharedPreferencesProvider).valueOrNull;
-    final user = ref.watch(authStateProvider).valueOrNull;
+    final prefs = ref.watch(sharedPreferencesProvider).value;
+    final user = ref.watch(authStateProvider).value;
 
     // 로그인 안 된 상태면 빈 상태 반환 (다른 계정 캐시 노출 방지)
     if (user == null) return const NicknameState(nickname: '');
@@ -97,7 +151,7 @@ class NicknameNotifier extends _$NicknameNotifier {
   Future<void> _syncFromFirestore(String uid) async {
     try {
       final doc = await _db.doc('users/$uid').get();
-      final prefs = ref.read(sharedPreferencesProvider).valueOrNull;
+      final prefs = ref.read(sharedPreferencesProvider).value;
 
       // doc이 없거나 nickname 필드가 비어 있으면 신규 유저로 처리
       // (카카오 로그인 시 Cloud Function이 nickname 없이 doc을 먼저 생성하는 케이스 포함)
@@ -123,11 +177,18 @@ class NicknameNotifier extends _$NicknameNotifier {
 
       await prefs?.setString(_nicknameKey(uid), existingNick);
       if (lastChangedAt != null) {
-        await prefs?.setInt(_lastChangedAtKey(uid), lastChangedAt.millisecondsSinceEpoch);
+        await prefs?.setInt(
+          _lastChangedAtKey(uid),
+          lastChangedAt.millisecondsSinceEpoch,
+        );
       } else {
         await prefs?.remove(_lastChangedAtKey(uid));
       }
-      state = NicknameState(nickname: existingNick, lastChangedAt: lastChangedAt, isInitialized: true);
+      state = NicknameState(
+        nickname: existingNick,
+        lastChangedAt: lastChangedAt,
+        isInitialized: true,
+      );
     } catch (e) {
       debugPrint('[NicknameNotifier] sync failed: $e');
       state = state.copyWith(isInitialized: true);
@@ -144,7 +205,7 @@ class NicknameNotifier extends _$NicknameNotifier {
       return AppStrings.nicknameChangeDays(state.daysUntilNextChange);
     }
 
-    final user = ref.read(authStateProvider).valueOrNull;
+    final user = ref.read(authStateProvider).value;
     if (user == null) return AppStrings.nicknameLoginRequired;
 
     if (trimmed == state.nickname) return AppStrings.nicknameSameAsCurrent;
@@ -180,11 +241,18 @@ class NicknameNotifier extends _$NicknameNotifier {
       });
 
       final now = DateTime.now();
-      final prefs = ref.read(sharedPreferencesProvider).valueOrNull;
+      final prefs = ref.read(sharedPreferencesProvider).value;
       await prefs?.setString(_nicknameKey(user.uid), trimmed);
-      await prefs?.setInt(_lastChangedAtKey(user.uid), now.millisecondsSinceEpoch);
+      await prefs?.setInt(
+        _lastChangedAtKey(user.uid),
+        now.millisecondsSinceEpoch,
+      );
 
-      state = NicknameState(nickname: trimmed, lastChangedAt: now, isInitialized: true);
+      state = NicknameState(
+        nickname: trimmed,
+        lastChangedAt: now,
+        isInitialized: true,
+      );
       return null;
     } on _DuplicateNicknameException {
       state = state.copyWith(isLoading: false);

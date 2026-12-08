@@ -26,24 +26,30 @@ class ExploreContent extends StatelessWidget {
         const SizedBox(height: 16),
         _SectionLabel(AppStrings.sectionConsumptionTips, colors: colors),
         const SizedBox(height: 10),
-        ..._consumptionTips.map((tip) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _TipCard(tip: tip, colors: colors),
-            )),
+        ..._consumptionTips.map(
+          (tip) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _TipCard(tip: tip, colors: colors),
+          ),
+        ),
         const SizedBox(height: 6),
         _SectionLabel(AppStrings.sectionMinimalism, colors: colors),
         const SizedBox(height: 10),
-        ..._minimalismTips.map((tip) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _TipCard(tip: tip, colors: colors),
-            )),
+        ..._minimalismTips.map(
+          (tip) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _TipCard(tip: tip, colors: colors),
+          ),
+        ),
         const SizedBox(height: 6),
         _SectionLabel(AppStrings.section72hRule, colors: colors),
         const SizedBox(height: 10),
-        ..._ruleTips.map((tip) => Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _TipCard(tip: tip, colors: colors),
-            )),
+        ..._ruleTips.map(
+          (tip) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _TipCard(tip: tip, colors: colors),
+          ),
+        ),
       ],
     );
   }
@@ -52,7 +58,9 @@ class ExploreContent extends StatelessWidget {
 // ── 커뮤니티 페이지 ──────────────────────────────────────
 
 enum _PostFilter { all, review, tip }
+
 enum _PostSort { recent, popular }
+
 enum _AdSlot { native }
 
 class ExplorePage extends ConsumerStatefulWidget {
@@ -78,7 +86,9 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
     _nativeAd = NativeAd(
       adUnitId: AdConfig.nativeAdUnitId,
       request: const AdRequest(),
-      nativeTemplateStyle: NativeTemplateStyle(templateType: TemplateType.medium),
+      nativeTemplateStyle: NativeTemplateStyle(
+        templateType: TemplateType.medium,
+      ),
       listener: NativeAdListener(
         onAdLoaded: (_) => setState(() => _isNativeAdLoaded = true),
         onAdFailedToLoad: (ad, error) {
@@ -114,7 +124,7 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final postsAsync = ref.watch(communityPostsProvider);
-    final currentUid = ref.watch(authStateProvider).valueOrNull?.uid;
+    final currentUid = ref.watch(authStateProvider).value?.uid;
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -130,15 +140,27 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _FilterRow(selected: _filter, onChanged: (f) => setState(() => _filter = f)),
-            _SortRow(selected: _sort, onChanged: (s) => setState(() => _sort = s)),
+            _FilterRow(
+              selected: _filter,
+              onChanged: (f) => setState(() => _filter = f),
+            ),
+            _SortRow(
+              selected: _sort,
+              onChanged: (s) => setState(() => _sort = s),
+            ),
             Expanded(
               child: postsAsync.when(
                 loading: () => const Center(
-                  child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2),
+                  child: CircularProgressIndicator(
+                    color: AppColors.accent,
+                    strokeWidth: 2,
+                  ),
                 ),
                 error: (e, _) => Center(
-                  child: Text(AppStrings.exploreLoadError, style: TextStyle(color: context.colors.textSecondary)),
+                  child: Text(
+                    AppStrings.exploreLoadError,
+                    style: TextStyle(color: context.colors.textSecondary),
+                  ),
                 ),
                 data: (posts) {
                   var filtered = _filter == _PostFilter.all
@@ -159,7 +181,11 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
                       child: Text(
                         AppStrings.exploreEmptyPosts,
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14, color: colors.textTertiary, height: 1.7),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: colors.textTertiary,
+                          height: 1.7,
+                        ),
                       ),
                     );
                   }
@@ -167,7 +193,8 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
                   final mixedItems = _buildMixedList(filtered);
                   return ListView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 80),
-                    itemCount: mixedItems.length + 1, // +1 for motivation banner
+                    itemCount:
+                        mixedItems.length + 1, // +1 for motivation banner
                     itemBuilder: (_, i) {
                       // 첫 번째 아이템: 동기부여 배너
                       if (i == 0) {
@@ -180,7 +207,10 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
                       if (item == _AdSlot.native) {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
-                          child: SizedBox(height: 320, child: AdWidget(ad: _nativeAd!)),
+                          child: SizedBox(
+                            height: 320,
+                            child: AdWidget(ad: _nativeAd!),
+                          ),
                         );
                       }
                       final post = item as CommunityPost;
@@ -192,8 +222,8 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
                           onLike: currentUid == null
                               ? null
                               : () => ref
-                                  .read(communityRepositoryProvider)
-                                  .toggleLike(post.id, currentUid),
+                                    .read(communityRepositoryProvider)
+                                    .toggleLike(post.id, currentUid),
                         ),
                       );
                     },
@@ -321,7 +351,9 @@ class _SortChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? AppColors.accent.withValues(alpha: 0.12) : Colors.transparent,
+          color: selected
+              ? AppColors.accent.withValues(alpha: 0.12)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected ? AppColors.accent : colors.border,
@@ -360,11 +392,27 @@ class _FilterRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final items = <({_PostFilter filter, String label, IconData icon, Color color})>[
-      (filter: _PostFilter.all,    label: AppStrings.exploreFilterAll,    icon: Icons.grid_view_rounded,         color: AppColors.accent),
-      (filter: _PostFilter.review, label: AppStrings.exploreFilterReview, icon: Icons.rate_review_outlined,      color: AppColors.yellow),
-      (filter: _PostFilter.tip,    label: AppStrings.exploreFilterTip,    icon: Icons.lightbulb_outline_rounded, color: AppColors.green),
-    ];
+    final items =
+        <({_PostFilter filter, String label, IconData icon, Color color})>[
+          (
+            filter: _PostFilter.all,
+            label: AppStrings.exploreFilterAll,
+            icon: Icons.grid_view_rounded,
+            color: AppColors.accent,
+          ),
+          (
+            filter: _PostFilter.review,
+            label: AppStrings.exploreFilterReview,
+            icon: Icons.rate_review_outlined,
+            color: AppColors.yellow,
+          ),
+          (
+            filter: _PostFilter.tip,
+            label: AppStrings.exploreFilterTip,
+            icon: Icons.lightbulb_outline_rounded,
+            color: AppColors.green,
+          ),
+        ];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -387,19 +435,31 @@ class _FilterRow extends StatelessWidget {
                     width: isSelected ? 0 : 1,
                   ),
                   boxShadow: isSelected
-                      ? [BoxShadow(color: e.color.withValues(alpha: 0.35), blurRadius: 10, offset: const Offset(0, 3))]
+                      ? [
+                          BoxShadow(
+                            color: e.color.withValues(alpha: 0.35),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ]
                       : null,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(e.icon, size: 15, color: isSelected ? Colors.white : colors.textSecondary),
+                    Icon(
+                      e.icon,
+                      size: 15,
+                      color: isSelected ? Colors.white : colors.textSecondary,
+                    ),
                     const SizedBox(height: 3),
                     Text(
                       e.label,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w400,
                         color: isSelected ? Colors.white : colors.textSecondary,
                       ),
                     ),
@@ -427,7 +487,12 @@ class _MotivationBanner extends StatelessWidget {
     final todayStart = DateTime(now.year, now.month, now.day);
 
     final todayResisted = posts
-        .where((p) => p.type == PostType.review && p.resisted && p.createdAt.isAfter(todayStart))
+        .where(
+          (p) =>
+              p.type == PostType.review &&
+              p.resisted &&
+              p.createdAt.isAfter(todayStart),
+        )
         .length;
     final totalReviews = posts.where((p) => p.type == PostType.review).length;
 
@@ -517,16 +582,17 @@ class _StatItem extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 2),
               child: Text(
                 unit,
-                style: TextStyle(fontSize: 12, color: colors.textSecondary, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: colors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
         ),
         const SizedBox(height: 3),
-        Text(
-          label,
-          style: TextStyle(fontSize: 11, color: colors.textTertiary),
-        ),
+        Text(label, style: TextStyle(fontSize: 11, color: colors.textTertiary)),
       ],
     );
   }
@@ -561,7 +627,7 @@ class _PostCard extends ConsumerWidget {
     final isLiked = currentUid != null && post.isLikedBy(currentUid!);
     final avatarColor = _avatarColor(post.uid);
     final nicknameAsync = ref.watch(authorNicknameProvider(post.uid));
-    final displayNickname = nicknameAsync.valueOrNull?.isNotEmpty == true
+    final displayNickname = nicknameAsync.value?.isNotEmpty == true
         ? nicknameAsync.value!
         : post.nickname;
 
@@ -584,7 +650,9 @@ class _PostCard extends ConsumerWidget {
           border: Border.all(color: colors.border),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: context.isDark ? 0.20 : 0.05),
+              color: Colors.black.withValues(
+                alpha: context.isDark ? 0.20 : 0.05,
+              ),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),
@@ -658,7 +726,11 @@ class _PostCard extends ConsumerWidget {
               post.content,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 14, height: 1.6, color: colors.textPrimary),
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.6,
+                color: colors.textPrimary,
+              ),
             ),
             // ── Like
             const SizedBox(height: 12),
@@ -669,7 +741,9 @@ class _PostCard extends ConsumerWidget {
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
                     child: Icon(
-                      isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                      isLiked
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
                       key: ValueKey(isLiked),
                       size: 15,
                       color: isLiked ? AppColors.red : colors.textTertiary,
@@ -706,7 +780,9 @@ class _ReviewHeadline extends StatelessWidget {
     final isResisted = post.resisted;
     final hasItem = post.itemName != null && post.itemName!.isNotEmpty;
     final headline = hasItem
-        ? (isResisted ? '💪 "${post.itemName}" 참기 성공!' : '😅 "${post.itemName}" 결국 샀어요')
+        ? (isResisted
+              ? '💪 "${post.itemName}" 참기 성공!'
+              : '😅 "${post.itemName}" 결국 샀어요')
         : (isResisted ? '💪 72시간 참기 성공!' : '😅 결국 샀어요');
     final color = isResisted ? AppColors.green : AppColors.yellow;
 
@@ -785,7 +861,11 @@ class _PostMoreButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: colors.border),
       ),
-      icon: Icon(Icons.more_horiz_rounded, size: iconSize, color: colors.textTertiary),
+      icon: Icon(
+        Icons.more_horiz_rounded,
+        size: iconSize,
+        color: colors.textTertiary,
+      ),
       itemBuilder: (_) => [
         PopupMenuItem<String>(
           value: 'edit',
@@ -806,7 +886,11 @@ class _PostMoreButton extends StatelessWidget {
           height: 44,
           child: const Row(
             children: [
-              Icon(Icons.delete_outline_rounded, size: 16, color: AppColors.red),
+              Icon(
+                Icons.delete_outline_rounded,
+                size: 16,
+                color: AppColors.red,
+              ),
               SizedBox(width: 10),
               Text(
                 AppStrings.exploreMenuDelete,
@@ -850,16 +934,16 @@ Future<void> _confirmDeletePost(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
-          child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+          child: Text(
+            AppStrings.cancel,
+            style: TextStyle(color: colors.textSecondary),
+          ),
         ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(true),
           child: const Text(
             AppStrings.exploreDeleteConfirm,
-            style: TextStyle(
-              color: AppColors.red,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(color: AppColors.red, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -896,7 +980,8 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
   @override
   void initState() {
     super.initState();
-    _isLiked = widget.currentUid != null && widget.post.isLikedBy(widget.currentUid!);
+    _isLiked =
+        widget.currentUid != null && widget.post.isLikedBy(widget.currentUid!);
     _likesCount = widget.post.likesCount;
   }
 
@@ -920,12 +1005,20 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
         backgroundColor: colors.background,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: colors.textPrimary),
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 18,
+            color: colors.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           isReview ? '후기' : '팁',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: colors.textPrimary),
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: colors.textPrimary,
+          ),
         ),
         actions: [
           if (widget.currentUid == widget.post.uid)
@@ -968,7 +1061,9 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
                   ),
                   child: Center(
                     child: Text(
-                      widget.displayNickname.isNotEmpty ? widget.displayNickname[0] : '?',
+                      widget.displayNickname.isNotEmpty
+                          ? widget.displayNickname[0]
+                          : '?',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -992,13 +1087,19 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
                       ),
                       Text(
                         widget.post.relativeDate,
-                        style: TextStyle(fontSize: 12, color: colors.textTertiary),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: colors.textTertiary,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: isReview
                         ? AppColors.green.withValues(alpha: 0.12)
@@ -1006,7 +1107,9 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    isReview ? AppStrings.exploreFilterReview : AppStrings.exploreFilterTip,
+                    isReview
+                        ? AppStrings.exploreFilterReview
+                        : AppStrings.exploreFilterTip,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -1016,10 +1119,14 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
                 ),
               ],
             ),
-            if (widget.post.itemName != null && widget.post.itemName!.isNotEmpty) ...[
+            if (widget.post.itemName != null &&
+                widget.post.itemName!.isNotEmpty) ...[
               const SizedBox(height: 16),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: colors.surfaceHighlight,
                   borderRadius: BorderRadius.circular(10),
@@ -1027,13 +1134,22 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.timer_outlined, size: 14, color: colors.textTertiary),
+                    Icon(
+                      Icons.timer_outlined,
+                      size: 14,
+                      color: colors.textTertiary,
+                    ),
                     const SizedBox(width: 6),
                     Text(
-                      AppStrings.exploreResistStatus(widget.post.resisted, widget.post.itemName ?? ''),
+                      AppStrings.exploreResistStatus(
+                        widget.post.resisted,
+                        widget.post.itemName ?? '',
+                      ),
                       style: TextStyle(
                         fontSize: 13,
-                        color: widget.post.resisted ? AppColors.blue : colors.textSecondary,
+                        color: widget.post.resisted
+                            ? AppColors.blue
+                            : colors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -1044,7 +1160,11 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
             const SizedBox(height: 20),
             Text(
               widget.post.content,
-              style: TextStyle(fontSize: 15, height: 1.8, color: colors.textPrimary),
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.8,
+                color: colors.textPrimary,
+              ),
             ),
             const SizedBox(height: 24),
             GestureDetector(
@@ -1052,7 +1172,9 @@ class _PostDetailPageState extends ConsumerState<_PostDetailPage> {
               child: Row(
                 children: [
                   Icon(
-                    _isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                    _isLiked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
                     size: 18,
                     color: _isLiked ? AppColors.red : colors.textTertiary,
                   ),
@@ -1097,10 +1219,11 @@ class _WritePostSheetState extends ConsumerState<_WritePostSheet> {
     super.dispose();
   }
 
-  bool get _canSubmit => _contentController.text.trim().isNotEmpty && !_isSubmitting;
+  bool get _canSubmit =>
+      _contentController.text.trim().isNotEmpty && !_isSubmitting;
 
   Future<void> _submit() async {
-    final user = ref.read(authStateProvider).valueOrNull;
+    final user = ref.read(authStateProvider).value;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text(AppStrings.loginRequiredSnackbar)),
@@ -1111,17 +1234,20 @@ class _WritePostSheetState extends ConsumerState<_WritePostSheet> {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _isSubmitting = true);
     try {
-      final nicknameState = ref.read(nicknameNotifierProvider);
+      final nicknameState = ref.read(nicknameProvider);
       final post = CommunityPost(
         id: '',
         uid: user.uid,
-        nickname: nicknameState.nickname.isNotEmpty ? nicknameState.nickname : (user.displayName ?? AppStrings.anonymous),
+        nickname: nicknameState.nickname.isNotEmpty
+            ? nicknameState.nickname
+            : (user.displayName ?? AppStrings.anonymous),
         type: _type,
         content: _contentController.text.trim(),
         createdAt: DateTime.now(),
         likesCount: 0,
         likedBy: const [],
-        itemName: _type == PostType.review && _itemController.text.trim().isNotEmpty
+        itemName:
+            _type == PostType.review && _itemController.text.trim().isNotEmpty
             ? _itemController.text.trim()
             : null,
         resisted: _resisted,
@@ -1145,7 +1271,9 @@ class _WritePostSheetState extends ConsumerState<_WritePostSheet> {
             ),
             duration: const Duration(seconds: 3),
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 80),
           ),
         );
@@ -1274,7 +1402,11 @@ class _WritePostSheetState extends ConsumerState<_WritePostSheet> {
             // 참여 유도 힌트
             Row(
               children: [
-                Icon(Icons.people_outline_rounded, size: 13, color: colors.textTertiary),
+                Icon(
+                  Icons.people_outline_rounded,
+                  size: 13,
+                  color: colors.textTertiary,
+                ),
                 const SizedBox(width: 5),
                 Text(
                   AppStrings.exploreHelpOthers,
@@ -1370,29 +1502,34 @@ class _EditPostSheetState extends ConsumerState<_EditPostSheet> {
     super.dispose();
   }
 
-  bool get _canSubmit => _contentController.text.trim().isNotEmpty && !_isSubmitting;
+  bool get _canSubmit =>
+      _contentController.text.trim().isNotEmpty && !_isSubmitting;
 
   Future<void> _submit() async {
     setState(() => _isSubmitting = true);
     try {
-      await ref.read(communityRepositoryProvider).updatePost(
-        widget.post.id,
-        type: _type,
-        content: _contentController.text.trim(),
-        itemName: _type == PostType.review && _itemController.text.trim().isNotEmpty
-            ? _itemController.text.trim()
-            : null,
-        resisted: _resisted,
-      );
+      await ref
+          .read(communityRepositoryProvider)
+          .updatePost(
+            widget.post.id,
+            type: _type,
+            content: _contentController.text.trim(),
+            itemName:
+                _type == PostType.review &&
+                    _itemController.text.trim().isNotEmpty
+                ? _itemController.text.trim()
+                : null,
+            resisted: _resisted,
+          );
       if (mounted) {
         Navigator.of(context).pop();
         widget.onSuccess?.call();
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppStrings.exploreEditError(e))),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(AppStrings.exploreEditError(e))));
         setState(() => _isSubmitting = false);
       }
     }
@@ -1592,7 +1729,10 @@ class _SheetField extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide.none,
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
             counterText: maxLength != null ? null : '',
           ),
         ),
@@ -1702,10 +1842,18 @@ class _QuoteCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             _quote.text,
-            style: TextStyle(fontSize: 14, height: 1.7, color: colors.textPrimary, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.7,
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           const SizedBox(height: 12),
-          Text(_quote.author, style: TextStyle(fontSize: 12, color: colors.textTertiary)),
+          Text(
+            _quote.author,
+            style: TextStyle(fontSize: 12, color: colors.textTertiary),
+          ),
         ],
       ),
     );
@@ -1721,7 +1869,12 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: colors.textTertiary, letterSpacing: 0.4),
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: colors.textTertiary,
+        letterSpacing: 0.4,
+      ),
     );
   }
 }
@@ -1757,9 +1910,23 @@ class _TipCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tip.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: colors.textPrimary)),
+                Text(
+                  tip.title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.textPrimary,
+                  ),
+                ),
                 const SizedBox(height: 6),
-                Text(tip.body, style: TextStyle(fontSize: 13, height: 1.6, color: colors.textSecondary)),
+                Text(
+                  tip.body,
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.6,
+                    color: colors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -1818,4 +1985,3 @@ class _TypeChip extends StatelessWidget {
     );
   }
 }
-

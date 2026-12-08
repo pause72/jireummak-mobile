@@ -13,19 +13,20 @@ const _kNotifEnabledKey = 'notification_enabled';
 class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
   @override
   bool build() {
-    final prefs = ref.watch(sharedPreferencesProvider).valueOrNull;
+    final prefs = ref.watch(sharedPreferencesProvider).value;
     return prefs?.getBool(_kNotifEnabledKey) ?? true;
   }
 
   Future<void> setEnabled(bool enabled) async {
-    final prefs = ref.read(sharedPreferencesProvider).valueOrNull;
+    final prefs = ref.read(sharedPreferencesProvider).value;
     await prefs?.setBool(_kNotifEnabledKey, enabled);
     state = enabled;
 
     // 대기 중인 항목들의 알림 일괄 처리
-    final waitingItems = ref
-            .read(wishItemNotifierProvider)
-            .valueOrNull
+    final waitingItems =
+        ref
+            .read(wishItemProvider)
+            .value
             ?.where((i) => i.status == WishItemStatus.waiting)
             .toList() ??
         [];

@@ -28,12 +28,12 @@ $WishItemCopyWith<WishItem> get copyWith => _$WishItemCopyWithImpl<WishItem>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WishItem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.buyReasons, buyReasons) || other.buyReasons == buyReasons)&&(identical(other.resistReasons, resistReasons) || other.resistReasons == resistReasons));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WishItem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.buyReasons, buyReasons)&&const DeepCollectionEquality().equals(other.resistReasons, resistReasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,price,category,reason,createdAt,decidedAt,status,buyReasons,resistReasons);
+int get hashCode => Object.hash(runtimeType,id,name,price,category,reason,createdAt,decidedAt,status,const DeepCollectionEquality().hash(buyReasons),const DeepCollectionEquality().hash(resistReasons));
 
 @override
 String toString() {
@@ -218,7 +218,7 @@ return $default(_that.id,_that.name,_that.price,_that.category,_that.reason,_tha
 @JsonSerializable()
 
 class _WishItem implements WishItem {
-  const _WishItem({required this.id, required this.name, this.price, this.category, this.reason, required this.createdAt, this.decidedAt, this.status = WishItemStatus.waiting, this.buyReasons = const [], this.resistReasons = const []});
+  const _WishItem({required this.id, required this.name, this.price, this.category, this.reason, required this.createdAt, this.decidedAt, this.status = WishItemStatus.waiting, final  List<String> buyReasons = const [], final  List<String> resistReasons = const []}): _buyReasons = buyReasons,_resistReasons = resistReasons;
   factory _WishItem.fromJson(Map<String, dynamic> json) => _$WishItemFromJson(json);
 
 @override final  String id;
@@ -229,8 +229,20 @@ class _WishItem implements WishItem {
 @override final  DateTime createdAt;
 @override final  DateTime? decidedAt;
 @override@JsonKey() final  WishItemStatus status;
-@override@JsonKey() final  List<String> buyReasons;
-@override@JsonKey() final  List<String> resistReasons;
+ final  List<String> _buyReasons;
+@override@JsonKey() List<String> get buyReasons {
+  if (_buyReasons is EqualUnmodifiableListView) return _buyReasons;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_buyReasons);
+}
+
+ final  List<String> _resistReasons;
+@override@JsonKey() List<String> get resistReasons {
+  if (_resistReasons is EqualUnmodifiableListView) return _resistReasons;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_resistReasons);
+}
+
 
 /// Create a copy of WishItem
 /// with the given fields replaced by the non-null parameter values.
@@ -245,12 +257,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WishItem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.buyReasons, buyReasons) || other.buyReasons == buyReasons)&&(identical(other.resistReasons, resistReasons) || other.resistReasons == resistReasons));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WishItem&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.price, price) || other.price == price)&&(identical(other.category, category) || other.category == category)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.decidedAt, decidedAt) || other.decidedAt == decidedAt)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._buyReasons, _buyReasons)&&const DeepCollectionEquality().equals(other._resistReasons, _resistReasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,price,category,reason,createdAt,decidedAt,status,buyReasons,resistReasons);
+int get hashCode => Object.hash(runtimeType,id,name,price,category,reason,createdAt,decidedAt,status,const DeepCollectionEquality().hash(_buyReasons),const DeepCollectionEquality().hash(_resistReasons));
 
 @override
 String toString() {
@@ -292,8 +304,8 @@ as String?,reason: freezed == reason ? _self.reason : reason // ignore: cast_nul
 as String?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,decidedAt: freezed == decidedAt ? _self.decidedAt : decidedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as WishItemStatus,buyReasons: null == buyReasons ? _self.buyReasons : buyReasons // ignore: cast_nullable_to_non_nullable
-as List<String>,resistReasons: null == resistReasons ? _self.resistReasons : resistReasons // ignore: cast_nullable_to_non_nullable
+as WishItemStatus,buyReasons: null == buyReasons ? _self._buyReasons : buyReasons // ignore: cast_nullable_to_non_nullable
+as List<String>,resistReasons: null == resistReasons ? _self._resistReasons : resistReasons // ignore: cast_nullable_to_non_nullable
 as List<String>,
   ));
 }

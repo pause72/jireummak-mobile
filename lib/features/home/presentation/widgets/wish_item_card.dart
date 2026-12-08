@@ -46,13 +46,17 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
     );
     _hintAnim = TweenSequence<Offset>([
       TweenSequenceItem(
-        tween: Tween(begin: Offset.zero, end: const Offset(-0.08, 0))
-            .chain(CurveTween(curve: Curves.easeOut)),
+        tween: Tween(
+          begin: Offset.zero,
+          end: const Offset(-0.08, 0),
+        ).chain(CurveTween(curve: Curves.easeOut)),
         weight: 40,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: const Offset(-0.08, 0), end: Offset.zero)
-            .chain(CurveTween(curve: Curves.easeIn)),
+        tween: Tween(
+          begin: const Offset(-0.08, 0),
+          end: Offset.zero,
+        ).chain(CurveTween(curve: Curves.easeIn)),
         weight: 60,
       ),
     ]).animate(_hintController);
@@ -65,9 +69,10 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
     }
   }
 
-
   void _showEncouragement(BuildContext context, {required bool resisted}) {
-    final messages = resisted ? AppStrings.resistMessages : AppStrings.purchaseMessages;
+    final messages = resisted
+        ? AppStrings.resistMessages
+        : AppStrings.purchaseMessages;
     final msg = messages[Random().nextInt(messages.length)];
     final colors = context.colors;
     final accentColor = resisted ? AppColors.green : AppColors.accent;
@@ -135,9 +140,13 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
     super.dispose();
   }
 
-  Future<void> _showContextMenu(BuildContext context, {Offset? globalPosition}) async {
+  Future<void> _showContextMenu(
+    BuildContext context, {
+    Offset? globalPosition,
+  }) async {
     final colors = context.colors;
-    final overlay = Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final overlay =
+        Overlay.of(context).context.findRenderObject()! as RenderBox;
 
     final Offset pos = globalPosition ?? (overlay.size.center(Offset.zero));
     final position = RelativeRect.fromRect(
@@ -162,7 +171,10 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
             children: [
               Icon(Icons.edit_outlined, size: 18, color: colors.textSecondary),
               const SizedBox(width: 10),
-              Text(AppStrings.cardMenuEdit, style: TextStyle(fontSize: 14, color: colors.textPrimary)),
+              Text(
+                AppStrings.cardMenuEdit,
+                style: TextStyle(fontSize: 14, color: colors.textPrimary),
+              ),
             ],
           ),
         ),
@@ -171,9 +183,16 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
           height: 44,
           child: const Row(
             children: [
-              Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.red),
+              Icon(
+                Icons.delete_outline_rounded,
+                size: 18,
+                color: AppColors.red,
+              ),
               SizedBox(width: 10),
-              Text(AppStrings.cardMenuDelete, style: TextStyle(fontSize: 14, color: AppColors.red)),
+              Text(
+                AppStrings.cardMenuDelete,
+                style: TextStyle(fontSize: 14, color: AppColors.red),
+              ),
             ],
           ),
         ),
@@ -216,22 +235,34 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
       builder: (ctx) => AlertDialog(
         backgroundColor: colors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(widget.item.name, style: TextStyle(color: colors.textPrimary, fontSize: 16)),
-        content: Text(AppStrings.cardDeleteContent, style: TextStyle(color: colors.textSecondary, fontSize: 14)),
+        title: Text(
+          widget.item.name,
+          style: TextStyle(color: colors.textPrimary, fontSize: 16),
+        ),
+        content: Text(
+          AppStrings.cardDeleteContent,
+          style: TextStyle(color: colors.textSecondary, fontSize: 14),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(AppStrings.cardDeleteCancel, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              AppStrings.cardDeleteCancel,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(AppStrings.cardDeleteConfirm, style: TextStyle(color: AppColors.red)),
+            child: const Text(
+              AppStrings.cardDeleteConfirm,
+              style: TextStyle(color: AppColors.red),
+            ),
           ),
         ],
       ),
     );
     if (confirmed == true && mounted) {
-      await ref.read(wishItemNotifierProvider.notifier).deleteItem(widget.item.id);
+      await ref.read(wishItemProvider.notifier).deleteItem(widget.item.id);
       await WishImageLocalStore.delete(widget.item.id);
     }
   }
@@ -259,42 +290,61 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
           color: AppColors.red.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: const Icon(Icons.delete_outline_rounded, color: AppColors.red, size: 22),
+        child: const Icon(
+          Icons.delete_outline_rounded,
+          color: AppColors.red,
+          size: 22,
+        ),
       ),
       confirmDismiss: (_) => showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: colors.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Text(item.name, style: TextStyle(color: colors.textPrimary, fontSize: 16)),
-          content: Text(AppStrings.cardDeleteContent, style: TextStyle(color: colors.textSecondary, fontSize: 14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Text(
+            item.name,
+            style: TextStyle(color: colors.textPrimary, fontSize: 16),
+          ),
+          content: Text(
+            AppStrings.cardDeleteContent,
+            style: TextStyle(color: colors.textSecondary, fontSize: 14),
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(AppStrings.cardDeleteCancel, style: TextStyle(color: colors.textSecondary)),
+              child: Text(
+                AppStrings.cardDeleteCancel,
+                style: TextStyle(color: colors.textSecondary),
+              ),
             ),
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text(AppStrings.cardDeleteConfirm, style: TextStyle(color: AppColors.red)),
+              child: const Text(
+                AppStrings.cardDeleteConfirm,
+                style: TextStyle(color: AppColors.red),
+              ),
             ),
           ],
         ),
       ),
       onDismissed: (_) async {
-        await ref.read(wishItemNotifierProvider.notifier).deleteItem(item.id);
+        await ref.read(wishItemProvider.notifier).deleteItem(item.id);
         await WishImageLocalStore.delete(item.id);
       },
       child: SlideTransition(
         position: _hintAnim,
         child: GestureDetector(
-          onTap: expired
-              ? null
-              : () => _showReasonsSheet(context),
+          onTap: expired ? null : () => _showReasonsSheet(context),
           onLongPressStart: expired
               ? null
               : (details) {
                   HapticFeedback.mediumImpact();
-                  _showContextMenu(context, globalPosition: details.globalPosition);
+                  _showContextMenu(
+                    context,
+                    globalPosition: details.globalPosition,
+                  );
                 },
           child: Container(
             decoration: BoxDecoration(
@@ -319,153 +369,171 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
             child: Stack(
               children: [
                 Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── 상단 행: 썸네일 | 이름+가격+이유 | 원형 타이머
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _WishItemThumbnail(itemId: item.id),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (item.price != null)
-                            Padding(
-                              // ··· 버튼 공간 확보
-                              padding: EdgeInsets.only(right: expired ? 0 : 20),
-                              child: Text(
-                                item.formattedPrice,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                  color: colors.textPrimary,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: item.price != null ? 2 : 0,
-                              // 가격 없을 때만 이름에 ··· 공간 확보
-                              right: (item.price == null && !expired) ? 20 : 0,
-                            ),
-                            child: Text(
-                              item.name,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                                color: colors.textSecondary,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (item.reason != null) ...[
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                const Text('💬', style: TextStyle(fontSize: 11)),
-                                const SizedBox(width: 4),
-                                Expanded(
+                    // ── 상단 행: 썸네일 | 이름+가격+이유 | 원형 타이머
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        _WishItemThumbnail(itemId: item.id),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (item.price != null)
+                                Padding(
+                                  // ··· 버튼 공간 확보
+                                  padding: EdgeInsets.only(
+                                    right: expired ? 0 : 20,
+                                  ),
                                   child: Text(
-                                    item.reason!,
+                                    item.formattedPrice,
                                     style: TextStyle(
-                                      fontSize: 12,
-                                      color: colors.textTertiary,
-                                      fontStyle: FontStyle.italic,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700,
+                                      color: colors.textPrimary,
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  top: item.price != null ? 2 : 0,
+                                  // 가격 없을 때만 이름에 ··· 공간 확보
+                                  right: (item.price == null && !expired)
+                                      ? 20
+                                      : 0,
+                                ),
+                                child: Text(
+                                  item.name,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: colors.textSecondary,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              if (item.reason != null) ...[
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    const Text(
+                                      '💬',
+                                      style: TextStyle(fontSize: 11),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Expanded(
+                                      child: Text(
+                                        item.reason!,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: colors.textTertiary,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Padding(
-                      padding: EdgeInsets.only(top: expired ? 0 : 20),
-                      child: _CircularTimer(
-                        percent: percent,
-                        value: item.progressRatio,
-                        expired: expired,
-                        colors: colors,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                // ── 하단 행: 프로그레스 바 | 남은 시간
-                Row(
-                  children: [
-                    Expanded(
-                      child: _GradientProgressBar(
-                        value: item.progressRatio,
-                        expired: expired,
-                        borderColor: colors.border,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          expired ? Icons.alarm_on_rounded : Icons.access_time_rounded,
-                          size: 12,
-                          color: expired ? AppColors.green : colors.textTertiary,
+                            ],
+                          ),
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          item.remainingText,
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: expired ? AppColors.green : colors.textTertiary,
-                            fontWeight: expired ? FontWeight.w600 : FontWeight.w400,
+                        const SizedBox(width: 12),
+                        Padding(
+                          padding: EdgeInsets.only(top: expired ? 0 : 20),
+                          child: _CircularTimer(
+                            percent: percent,
+                            value: item.progressRatio,
+                            expired: expired,
+                            colors: colors,
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
-                if (expired) ...[
-                  const SizedBox(height: 14),
-                  Divider(color: colors.border, height: 1),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _DecisionButton(
-                          label: AppStrings.cardBuy,
-                          icon: Icons.shopping_bag_outlined,
-                          color: colors.surfaceHighlight,
-                          textColor: colors.textTertiary,
-                          onTap: () => _showPurchaseChecklist(context),
+                    const SizedBox(height: 12),
+                    // ── 하단 행: 프로그레스 바 | 남은 시간
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _GradientProgressBar(
+                            value: item.progressRatio,
+                            expired: expired,
+                            borderColor: colors.border,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _DecisionButton(
-                          label: AppStrings.cardResist,
-                          icon: Icons.self_improvement_rounded,
-                          color: AppColors.green,
-                          textColor: Colors.white,
-                          onTap: () {
-                            _showEncouragement(context, resisted: true);
-                            ref
-                                .read(wishItemNotifierProvider.notifier)
-                                .updateStatus(item.id, WishItemStatus.cancelled);
-                          },
+                        const SizedBox(width: 10),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              expired
+                                  ? Icons.alarm_on_rounded
+                                  : Icons.access_time_rounded,
+                              size: 12,
+                              color: expired
+                                  ? AppColors.green
+                                  : colors.textTertiary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              item.remainingText,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: expired
+                                    ? AppColors.green
+                                    : colors.textTertiary,
+                                fontWeight: expired
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          ],
                         ),
+                      ],
+                    ),
+                    if (expired) ...[
+                      const SizedBox(height: 14),
+                      Divider(color: colors.border, height: 1),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _DecisionButton(
+                              label: AppStrings.cardBuy,
+                              icon: Icons.shopping_bag_outlined,
+                              color: colors.surfaceHighlight,
+                              textColor: colors.textTertiary,
+                              onTap: () => _showPurchaseChecklist(context),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _DecisionButton(
+                              label: AppStrings.cardResist,
+                              icon: Icons.self_improvement_rounded,
+                              color: AppColors.green,
+                              textColor: Colors.white,
+                              onTap: () {
+                                _showEncouragement(context, resisted: true);
+                                ref
+                                    .read(wishItemProvider.notifier)
+                                    .updateStatus(
+                                      item.id,
+                                      WishItemStatus.cancelled,
+                                    );
+                              },
+                            ),
+                          ),
+                        ],
                       ),
                     ],
-                  ),
-                ],
-              ],
-            ),
+                  ],
+                ),
                 // ── 우측 상단 ··· 버튼
                 if (!expired)
                   Positioned(
@@ -474,11 +542,18 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTapDown: (details) {
-                        _showContextMenu(context, globalPosition: details.globalPosition);
+                        _showContextMenu(
+                          context,
+                          globalPosition: details.globalPosition,
+                        );
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(4),
-                        child: Icon(Icons.more_horiz, size: 18, color: colors.inactive),
+                        child: Icon(
+                          Icons.more_horiz,
+                          size: 18,
+                          color: colors.inactive,
+                        ),
                       ),
                     ),
                   ),
@@ -504,39 +579,57 @@ class _WishItemCardState extends ConsumerState<WishItemCard>
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
           backgroundColor: colors.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Row(
             children: [
               const Text('🛒', style: TextStyle(fontSize: 18)),
               const SizedBox(width: 8),
-              Text(AppStrings.checklistTitle, style: TextStyle(fontSize: 16, color: colors.textPrimary)),
+              Text(
+                AppStrings.checklistTitle,
+                style: TextStyle(fontSize: 16, color: colors.textPrimary),
+              ),
             ],
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
-            children: List.generate(questions.length, (i) => CheckboxListTile(
-              value: checks[i],
-              onChanged: (v) => setState(() => checks[i] = v ?? false),
-              title: Text(questions[i], style: TextStyle(fontSize: 13, color: colors.textSecondary)),
-              activeColor: AppColors.accent,
-              controlAffinity: ListTileControlAffinity.leading,
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-            )),
+            children: List.generate(
+              questions.length,
+              (i) => CheckboxListTile(
+                value: checks[i],
+                onChanged: (v) => setState(() => checks[i] = v ?? false),
+                title: Text(
+                  questions[i],
+                  style: TextStyle(fontSize: 13, color: colors.textSecondary),
+                ),
+                activeColor: AppColors.accent,
+                controlAffinity: ListTileControlAffinity.leading,
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(AppStrings.cancel, style: TextStyle(color: colors.textSecondary)),
+              child: Text(
+                AppStrings.cancel,
+                style: TextStyle(color: colors.textSecondary),
+              ),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(ctx).pop();
                 _showEncouragement(context, resisted: false);
-                ref.read(wishItemNotifierProvider.notifier)
+                ref
+                    .read(wishItemProvider.notifier)
                     .updateStatus(widget.item.id, WishItemStatus.purchased);
               },
-              child: Text(AppStrings.checklistConfirm, style: TextStyle(color: colors.textPrimary)),
+              child: Text(
+                AppStrings.checklistConfirm,
+                style: TextStyle(color: colors.textPrimary),
+              ),
             ),
           ],
         ),
@@ -674,7 +767,9 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
         .map((c) => c.text.trim())
         .where((s) => s.isNotEmpty)
         .toList();
-    await widget.ref.read(wishItemNotifierProvider.notifier).updateReasons(
+    await widget.ref
+        .read(wishItemProvider.notifier)
+        .updateReasons(
           widget.item.id,
           buyReasons: buyReasons,
           resistReasons: resistReasons,
@@ -683,7 +778,9 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
     Navigator.of(context).pop();
     messenger.showSnackBar(
       SnackBar(
-        content: Text(_feedbackMessage(buyReasons.length, resistReasons.length)),
+        content: Text(
+          _feedbackMessage(buyReasons.length, resistReasons.length),
+        ),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ),
@@ -726,7 +823,10 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
                     const SizedBox(height: 2),
                     Text(
                       AppStrings.reasonsSheetSubtitle,
-                      style: TextStyle(fontSize: 12, color: colors.textTertiary),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colors.textTertiary,
+                      ),
                     ),
                   ],
                 ),
@@ -735,7 +835,11 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
                 onTap: () => Navigator.of(context).pop(),
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: Icon(Icons.close, size: 20, color: colors.textTertiary),
+                  child: Icon(
+                    Icons.close,
+                    size: 20,
+                    color: colors.textTertiary,
+                  ),
                 ),
               ),
             ],
@@ -753,7 +857,8 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
             colors: colors,
             expanded: _resistExpanded,
             onToggle: () => setState(() => _resistExpanded = !_resistExpanded),
-            onChipTap: (text) => _toggleChip(_resistControllers, _selectedResistChips, text),
+            onChipTap: (text) =>
+                _toggleChip(_resistControllers, _selectedResistChips, text),
             onAdd: () => _addField(_resistControllers),
             onRemove: (i) => _removeField(_resistControllers, i),
           ),
@@ -770,7 +875,8 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
             colors: colors,
             expanded: _buyExpanded,
             onToggle: () => setState(() => _buyExpanded = !_buyExpanded),
-            onChipTap: (text) => _toggleChip(_buyControllers, _selectedBuyChips, text),
+            onChipTap: (text) =>
+                _toggleChip(_buyControllers, _selectedBuyChips, text),
             onAdd: () => _addField(_buyControllers),
             onRemove: (i) => _removeField(_buyControllers, i),
           ),
@@ -778,7 +884,11 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
           // ── 비율 시각화 ──
           if (hasAny) ...[
             const SizedBox(height: 12),
-            _RatioBar(buyCount: _buyCount, resistCount: _resistCount, colors: colors),
+            _RatioBar(
+              buyCount: _buyCount,
+              resistCount: _resistCount,
+              colors: colors,
+            ),
           ],
 
           const SizedBox(height: 14),
@@ -786,8 +896,11 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
           // ── 미래 관점 힌트 ──
           Row(
             children: [
-              Icon(Icons.chat_bubble_outline_rounded,
-                  size: 13, color: colors.textTertiary),
+              Icon(
+                Icons.chat_bubble_outline_rounded,
+                size: 13,
+                color: colors.textTertiary,
+              ),
               const SizedBox(width: 6),
               Text(
                 AppStrings.reasonsHint1,
@@ -798,8 +911,11 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
           const SizedBox(height: 4),
           Row(
             children: [
-              Icon(Icons.access_time_rounded,
-                  size: 13, color: colors.textTertiary),
+              Icon(
+                Icons.access_time_rounded,
+                size: 13,
+                color: colors.textTertiary,
+              ),
               const SizedBox(width: 6),
               Text(
                 AppStrings.reasonsHint2,
@@ -828,11 +944,16 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
                   : const Text(
                       AppStrings.reasonsCtaButton,
-                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
             ),
           ),
@@ -884,9 +1005,7 @@ class _ReasonSection extends StatelessWidget {
         color: colors.background,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: expanded
-              ? labelColor.withValues(alpha: 0.45)
-              : colors.border,
+          color: expanded ? labelColor.withValues(alpha: 0.45) : colors.border,
           width: expanded ? 1.5 : 1,
         ),
       ),
@@ -921,7 +1040,10 @@ class _ReasonSection extends StatelessWidget {
                   const Spacer(),
                   if (_filledCount > 0) ...[
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: labelColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
@@ -1032,8 +1154,9 @@ class _ReasonSection extends StatelessWidget {
                 ],
               ),
             ),
-            crossFadeState:
-                expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+            crossFadeState: expanded
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
             duration: const Duration(milliseconds: 200),
           ),
         ],
@@ -1074,8 +1197,10 @@ class _SelectableChipState extends State<_SelectableChip>
       duration: const Duration(milliseconds: 100),
       value: 1,
     );
-    _scale = Tween(begin: 0.92, end: 1.0)
-        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
+    _scale = Tween(
+      begin: 0.92,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
   }
 
   @override
@@ -1121,8 +1246,11 @@ class _SelectableChipState extends State<_SelectableChip>
                     ? Padding(
                         key: const ValueKey('check'),
                         padding: const EdgeInsets.only(right: 4),
-                        child: Icon(Icons.check_rounded,
-                            size: 12, color: widget.color),
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: 12,
+                          color: widget.color,
+                        ),
                       )
                     : const SizedBox.shrink(key: ValueKey('empty')),
               ),
@@ -1178,9 +1306,10 @@ class _RatioBar extends StatelessWidget {
             Text(
               '$buyCount',
               style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.accent,
-                  fontWeight: FontWeight.w600),
+                fontSize: 11,
+                color: AppColors.accent,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -1189,13 +1318,15 @@ class _RatioBar extends StatelessWidget {
                 child: Stack(
                   children: [
                     Container(
-                        height: 6,
-                        color: AppColors.green.withValues(alpha: 0.25)),
+                      height: 6,
+                      color: AppColors.green.withValues(alpha: 0.25),
+                    ),
                     FractionallySizedBox(
                       widthFactor: buyRatio,
                       child: Container(
-                          height: 6,
-                          color: AppColors.accent.withValues(alpha: 0.7)),
+                        height: 6,
+                        color: AppColors.accent.withValues(alpha: 0.7),
+                      ),
                     ),
                   ],
                 ),
@@ -1207,15 +1338,15 @@ class _RatioBar extends StatelessWidget {
             Text(
               '$resistCount',
               style: TextStyle(
-                  fontSize: 11,
-                  color: AppColors.green,
-                  fontWeight: FontWeight.w600),
+                fontSize: 11,
+                color: AppColors.green,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 4),
-        Text(label,
-            style: TextStyle(fontSize: 11, color: colors.textTertiary)),
+        Text(label, style: TextStyle(fontSize: 11, color: colors.textTertiary)),
       ],
     );
   }
@@ -1246,7 +1377,9 @@ class _EditItemSheetState extends State<_EditItemSheet> {
     super.initState();
     _nameController = TextEditingController(text: widget.item.name);
     _priceController = TextEditingController(
-      text: widget.item.price != null ? widget.item.price!.toInt().toString() : '',
+      text: widget.item.price != null
+          ? widget.item.price!.toInt().toString()
+          : '',
     );
     _reasonController = TextEditingController(text: widget.item.reason ?? '');
   }
@@ -1271,7 +1404,9 @@ class _EditItemSheetState extends State<_EditItemSheet> {
     final price = double.tryParse(_priceController.text.trim());
     final reason = _reasonController.text.trim();
 
-    await widget.ref.read(wishItemNotifierProvider.notifier).updateItem(
+    await widget.ref
+        .read(wishItemProvider.notifier)
+        .updateItem(
           widget.item.id,
           name: name,
           price: price,
@@ -1298,7 +1433,11 @@ class _EditItemSheetState extends State<_EditItemSheet> {
         children: [
           Text(
             AppStrings.cardEditTitle,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: colors.textPrimary),
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: colors.textPrimary,
+            ),
           ),
           const SizedBox(height: 20),
           _EditField(
@@ -1307,7 +1446,9 @@ class _EditItemSheetState extends State<_EditItemSheet> {
             autofocus: true,
             maxLength: 20,
             errorText: _nameError,
-            onChanged: (_) { if (_nameError != null) setState(() => _nameError = null); },
+            onChanged: (_) {
+              if (_nameError != null) setState(() => _nameError = null);
+            },
           ),
           const SizedBox(height: 12),
           _EditField(
@@ -1332,15 +1473,26 @@ class _EditItemSheetState extends State<_EditItemSheet> {
                 backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: _isSubmitting
                   ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
-                  : const Text(AppStrings.cardEditSubmit, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  : const Text(
+                      AppStrings.cardEditSubmit,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
             ),
           ),
         ],
@@ -1388,12 +1540,30 @@ class _EditField extends StatelessWidget {
         filled: true,
         fillColor: colors.background,
         counterText: '',
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: colors.border)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.accent)),
-        errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
-        focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.red)),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: colors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: colors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.accent),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.red),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.red),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 14,
+        ),
       ),
     );
   }
