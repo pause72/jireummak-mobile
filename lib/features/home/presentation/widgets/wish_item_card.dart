@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../coaching/presentation/coaching_page.dart';
+import '../../../coaching/presentation/coaching_providers.dart';
 import '../../data/local/wish_image_local_store.dart';
 import '../../domain/models/wish_item_model.dart';
 import '../../domain/models/wish_item_status.dart';
@@ -845,6 +847,30 @@ class _ReasonsSheetState extends State<_ReasonsSheet> {
             ],
           ),
           const SizedBox(height: 14),
+
+          Consumer(
+            builder: (context, ref, _) {
+              final origin = ref.watch(coachingOriginProvider);
+              if (origin == null ||
+                  widget.item.status != WishItemStatus.waiting ||
+                  widget.item.isExpired) {
+                return const SizedBox.shrink();
+              }
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    label: const Text('AI 코칭 받기'),
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(builder: (_) => CoachingPage(item: widget.item)),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
 
           // ── 필요없는 이유 (상단 배치 + 기본 펼침 — 앱 핵심) ──
           _ReasonSection(

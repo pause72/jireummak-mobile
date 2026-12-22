@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds can reach the local coaching API on the Android emulator host. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

@@ -44,7 +44,7 @@ dependencies:
   flutter_timezone: ^5.1.1
 
   # Network
-  http: ^1.2.2
+  http: ^1.6.0
 
   # Image
   image_picker: ^1.1.2
@@ -54,6 +54,7 @@ dependencies:
   freezed_annotation: ^3.0.0
   json_annotation: ^4.9.0
   equatable: ^3.0.0
+  uuid: ^4.6.0
   kakao_flutter_sdk_user: ^2.1.0
 
 dev_dependencies:
